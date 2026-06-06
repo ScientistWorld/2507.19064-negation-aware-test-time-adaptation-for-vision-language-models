@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry after making CLIP feature extraction robust to pooled output objects; run frozen CLIP and NEAT on 256 CIFAR-10 template-negation examples."
+test: false
+milestone: method_runs
+notes: "Scale the successful NEAT reproduction to 1,000 CIFAR-10 template-negation examples for a stronger core-claim check."

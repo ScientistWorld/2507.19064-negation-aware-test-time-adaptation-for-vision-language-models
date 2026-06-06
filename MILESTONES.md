@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -16,5 +16,10 @@
 ### [2026-06-06 05:55] - none
 - Reviewed failed job `32cfdad5-376`; it loaded CLIP but failed when feature extraction returned pooled output objects instead of tensors.
 - Replaced version-sensitive CLIP feature wrapper calls with explicit vision/text tower plus projection calls.
+
+### [2026-06-06 06:03] - method_runs
+- Job `d44d8e9c-851` completed end to end on 256 CIFAR-10 template-negation examples.
+- Frozen CLIP scored 86.33% NC top-1 and 3.91% RNC target-error; CLIP+NEAT scored 86.72% NC top-1 and 3.52% RNC target-error with 0.0169% trainable parameters.
+- Prepared a larger 1,000-example, two-epoch job before claiming `core_claim`.
 
 ## Stop Justification

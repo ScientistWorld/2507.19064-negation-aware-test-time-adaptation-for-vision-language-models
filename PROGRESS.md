@@ -8,11 +8,11 @@ The baseline and method scripts write JSON artifacts under `outputs/`, and `scri
 
 ## Results
 
-No compute-node scores yet in this iteration. Job `7d987d60-54a` reached the CIFAR data-loader smoke check, then failed before running the baseline because direct script execution did not include `/home/user` on `PYTHONPATH`. Job `32cfdad5-376` progressed further and loaded CLIP, then failed because the installed Transformers stack returned pooled model-output objects from `get_image_features` instead of tensors. The next submitted job runs frozen CLIP and CLIP+NEAT on 256 CIFAR-10 test examples, then writes `scoring/scores.json`.
+Job `d44d8e9c-851` completed the full pipeline on 256 CIFAR-10 template-negation examples. Frozen CLIP scored 86.33% NC top-1 accuracy and 3.91% RNC target-error. CLIP+NEAT scored 86.72% NC top-1 accuracy and 3.52% RNC target-error while updating 25,600 of 151,277,313 parameters (0.0169%). This establishes `method_runs`; the next submitted job scales the same pipeline to 1,000 examples for a stronger `core_claim` check.
 
 ## Remaining
 
-Run the submitted smoke reproduction job. If the method executes and scores are plausible, update the milestone to `method_runs` or `core_claim` depending on whether NEAT improves the negation metrics over frozen CLIP.
+Run the submitted 1,000-example reproduction job. If NEAT consistently improves both NC top-1 and RNC target-error over frozen CLIP, update the milestone to `core_claim`.
 
 ## Issues
 
@@ -21,6 +21,8 @@ The inherited workspace had only stubs in `method/` and `eval/`, so no previous 
 Job `7d987d60-54a` failed with `ModuleNotFoundError: No module named 'data'` from `baseline/clip_cifar.py`; the launch scripts now export the workspace root as `PYTHONPATH` and the main code directories have package markers.
 
 Job `32cfdad5-376` failed with `AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'norm'`; baseline and NEAT now explicitly call CLIP's vision/text encoders and projection layers instead of relying on version-sensitive `get_*_features` wrappers.
+
+The successful 256-example smoke run improved both scored metrics, but the effect is too small to treat as a strong core-claim result. The next run uses 1,000 examples and the paper's batch size of 256.
 
 ## Deviations from Paper
 
