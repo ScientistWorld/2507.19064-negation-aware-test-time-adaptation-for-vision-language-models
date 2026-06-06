@@ -12,9 +12,11 @@ Job `d44d8e9c-851` completed the full pipeline on 256 CIFAR-10 template-negation
 
 Job `525705b8-541` completed the scaled 1,000-example, two-epoch run. Frozen CLIP scored 86.60% NC top-1 accuracy and 3.20% RNC target-error. CLIP+NEAT scored 86.80% NC top-1 accuracy and 3.10% RNC target-error with the same 0.0169% trainable-parameter footprint. This reaches `core_claim`: the paper's actual NEAT computation improves both the benefit metric and reversed-negation constraint under lightweight text-LN adaptation. The absolute baseline is stronger than the paper's CIFAR10 baseline, so the reproduced gain is smaller, but the proposed-method score is close to the paper's reported 87.22% / 2.24%.
 
+Job `c4a14461-d84` completed the full CIFAR-10 test split. Frozen CLIP scored 85.85% NC top-1 accuracy and 3.10% RNC target-error. CLIP+NEAT scored 86.74% NC top-1 accuracy and 2.31% RNC target-error, closely matching the paper's proposed CIFAR-10 reversed-negation error of 2.24 while preserving the lightweight text-LN adaptation setting.
+
 ## Remaining
 
-Higher milestones would require adding more Table VI datasets or the main MS-COCO/MSR-VTT retrieval-neg benchmarks.
+CIFAR-100 support has been added as a second Table VI setting; the next job runs a 2,000-example CIFAR-100 adaptation to test `core_claim_plus`.
 
 ## Issues
 

@@ -44,12 +44,13 @@ def main() -> None:
     if not artifacts:
         raise SystemExit("No artifacts supplied and none found under outputs/*cifar10.json")
 
-    results = {}
+    experiments = {}
     for artifact in artifacts:
+        experiment = json.loads(artifact.read_text())["experiment"]
         method, metrics = score_artifact(artifact)
-        results[method] = metrics
+        experiments.setdefault(experiment, {"results": {}})["results"][method] = metrics
 
-    scores = {"experiments": {"cifar10_template_negation": {"results": results}}}
+    scores = {"experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))

@@ -15,13 +15,12 @@ from typing import Iterable
 
 import torch
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
 from transformers import CLIPModel, CLIPProcessor
 
 from data.cifar_negation import (
-    CLASS_NAMES,
+    DATASET_ROOTS,
     candidate_prompts,
-    load_cifar10_split,
+    load_cifar_split,
     make_examples,
 )
 
@@ -97,8 +96,9 @@ def adapt_neat(args: argparse.Namespace) -> dict:
     params, trainable, total = _trainable_layer_norm_parameters(model)
     optimizer = torch.optim.AdamW(params, lr=args.lr, weight_decay=args.weight_decay)
 
-    images, labels = load_cifar10_split(args.data_root, split=args.split, limit=args.limit)
-    examples = make_examples(labels, seed=args.seed)
+    data_root = args.data_root or DATASET_ROOTS[args.dataset]
+    images, labels, class_names = load_cifar_split(data_root, dataset=args.dataset, split=args.split, limit=args.limit)
+    examples = make_examples(labels, seed=args.seed, class_names=class_names)
     visual_pool = _encode_images(model, processor, images, args.image_batch_size, device).to(device)
 
     history = []
@@ -158,6 +158,7 @@ def adapt_neat(args: argparse.Namespace) -> dict:
         "images": images,
         "labels": labels,
         "examples": examples,
+        "class_names": class_names,
         "trainable_params": trainable,
         "total_params": total,
         "history": history,
@@ -170,19 +171,20 @@ def predict(args: argparse.Namespace, state: dict, method_name: str) -> dict:
     processor: CLIPProcessor = state["processor"]
     images = state["images"]
     examples = state["examples"]
+    class_names = state["class_names"]
     device: torch.device = state["device"]
 
     image_features = _encode_images(model, processor, images, args.image_batch_size, device).to(device)
     records = []
     for i, ex in enumerate(examples):
-        prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=False)
-        rev_prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=True)
+        prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=False, class_names=class_names)
+        rev_prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=True, class_names=class_names)
         all_prompts = prompts + rev_prompts + [ex.negation, ex.reversed_negation, ex.normal]
         text_features = _encode_texts(model, processor, all_prompts, args.text_batch_size, device, grad=False)
         image_feature = image_features[i : i + 1]
         sims = (image_feature @ text_features.T).squeeze(0)
-        nc_pred = int(torch.argmax(sims[: len(CLASS_NAMES)]).cpu())
-        rnc_pred = int(torch.argmax(sims[len(CLASS_NAMES) : 2 * len(CLASS_NAMES)]).cpu())
+        nc_pred = int(torch.argmax(sims[: len(class_names)]).cpu())
+        rnc_pred = int(torch.argmax(sims[len(class_names) : 2 * len(class_names)]).cpu())
         records.append(
             {
                 "index": ex.index,
@@ -191,7 +193,7 @@ def predict(args: argparse.Namespace, state: dict, method_name: str) -> dict:
                 "nc_pred": nc_pred,
                 "rnc_pred": rnc_pred,
                 "nc_true_score": float(sims[ex.label].cpu()),
-                "rnc_true_score": float(sims[len(CLASS_NAMES) + ex.label].cpu()),
+                "rnc_true_score": float(sims[len(class_names) + ex.label].cpu()),
                 "pair_nc_score": float(sims[-3].cpu()),
                 "pair_rnc_score": float(sims[-2].cpu()),
                 "normal_score": float(sims[-1].cpu()),
@@ -200,7 +202,8 @@ def predict(args: argparse.Namespace, state: dict, method_name: str) -> dict:
 
     artifact = {
         "method": method_name,
-        "experiment": "cifar10_template_negation",
+        "experiment": f"{args.dataset}_template_negation",
+        "dataset": args.dataset,
         "split": args.split,
         "num_examples": len(records),
         "trainable_params": state["trainable_params"],
@@ -215,7 +218,8 @@ def predict(args: argparse.Namespace, state: dict, method_name: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-root", type=Path, default=Path("data/downloads/cifar-10-batches-py"))
+    parser.add_argument("--dataset", choices=["cifar10", "cifar100"], default="cifar10")
+    parser.add_argument("--data-root", type=Path, default=None)
     parser.add_argument("--model-dir", type=Path, default=Path("data/downloads/clip-vit-base-patch32"))
     parser.add_argument("--output", type=Path, default=Path("outputs/neat_cifar10.json"))
     parser.add_argument("--split", default="test", choices=["test", "train"])

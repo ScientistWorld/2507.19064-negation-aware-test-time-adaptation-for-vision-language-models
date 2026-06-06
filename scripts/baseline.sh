@@ -19,5 +19,9 @@ cd /home/user
 export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 LIMIT="${1:-1000}"
-python baseline/clip_cifar.py --limit "$LIMIT" --output outputs/clip_baseline_cifar10.json
-bash scripts/evaluate.sh outputs/clip_baseline_cifar10.json
+DATASET="${2:-cifar10}"
+python baseline/clip_cifar.py \
+    --dataset "$DATASET" \
+    --limit "$LIMIT" \
+    --output "outputs/clip_baseline_${DATASET}.json"
+bash scripts/evaluate.sh "outputs/clip_baseline_${DATASET}.json"

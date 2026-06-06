@@ -2,7 +2,7 @@
   "experiments": {
     "cifar10_template_negation": {
       "description": "Template-based CIFAR-10 negation classification and reversed-negation rejection from Table VI.",
-      "weight": 1.0,
+      "weight": 0.5,
       "primary_metric": "nc_top1_accuracy",
       "metrics": {
         "nc_top1_accuracy": {
@@ -29,6 +29,39 @@
           "type": "proposed",
           "nc_top1_accuracy": 87.22,
           "rnc_target_error_rate": 2.24,
+          "trainable_param_percent": 0.0014
+        }
+      }
+    },
+    "cifar100_template_negation": {
+      "description": "Template-based CIFAR-100 negation classification and reversed-negation rejection from Table VI.",
+      "weight": 0.5,
+      "primary_metric": "nc_top1_accuracy",
+      "metrics": {
+        "nc_top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "rnc_target_error_rate": {
+          "higher_is_better": false,
+          "coefficient": -0.7
+        },
+        "trainable_param_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "clip_baseline": {
+          "type": "baseline",
+          "nc_top1_accuracy": 49.30,
+          "rnc_target_error_rate": 8.29,
+          "trainable_param_percent": 0.0
+        },
+        "clip_neat": {
+          "type": "proposed",
+          "nc_top1_accuracy": 57.96,
+          "rnc_target_error_rate": 0.44,
           "trainable_param_percent": 0.0014
         }
       }

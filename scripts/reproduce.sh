@@ -20,5 +20,6 @@ cd /home/user
 
 LIMIT="${1:-1000}"
 EPOCHS="${2:-1}"
-bash scripts/baseline.sh "$LIMIT"
-bash scripts/method.sh "$LIMIT" "$EPOCHS"
+DATASET="${3:-cifar10}"
+bash scripts/baseline.sh "$LIMIT" "$DATASET"
+bash scripts/method.sh "$LIMIT" "$EPOCHS" "$DATASET"

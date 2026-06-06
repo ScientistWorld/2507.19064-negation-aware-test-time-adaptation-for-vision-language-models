@@ -13,8 +13,10 @@ export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 LIMIT="${1:-1000}"
 EPOCHS="${2:-1}"
+DATASET="${3:-cifar10}"
 python method/neat_cifar.py \
+    --dataset "$DATASET" \
     --limit "$LIMIT" \
     --epochs "$EPOCHS" \
-    --output outputs/neat_cifar10.json
-bash scripts/evaluate.sh outputs/clip_baseline_cifar10.json outputs/neat_cifar10.json
+    --output "outputs/neat_${DATASET}.json"
+bash scripts/evaluate.sh "outputs/clip_baseline_${DATASET}.json" "outputs/neat_${DATASET}.json"

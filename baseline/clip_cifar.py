@@ -1,4 +1,4 @@
-"""Frozen CLIP baseline for the CIFAR-10 negation benchmark."""
+"""Frozen CLIP baseline for CIFAR template-negation benchmarks."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import torch
 import torch.nn.functional as F
 from transformers import CLIPModel, CLIPProcessor
 
-from data.cifar_negation import CLASS_NAMES, candidate_prompts, load_cifar10_split, make_examples
+from data.cifar_negation import DATASET_ROOTS, candidate_prompts, load_cifar_split, make_examples
 
 
 def _device() -> torch.device:
@@ -43,7 +43,8 @@ def _encode_text(model: CLIPModel, processor: CLIPProcessor, texts: list[str], d
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-root", type=Path, default=Path("data/downloads/cifar-10-batches-py"))
+    parser.add_argument("--dataset", choices=["cifar10", "cifar100"], default="cifar10")
+    parser.add_argument("--data-root", type=Path, default=None)
     parser.add_argument("--model-dir", type=Path, default=Path("data/downloads/clip-vit-base-patch32"))
     parser.add_argument("--output", type=Path, default=Path("outputs/clip_baseline_cifar10.json"))
     parser.add_argument("--split", default="test", choices=["test", "train"])
@@ -56,12 +57,13 @@ def main() -> None:
     processor = CLIPProcessor.from_pretrained(args.model_dir, local_files_only=True)
     total = sum(p.numel() for p in model.parameters())
 
-    images, labels = load_cifar10_split(args.data_root, split=args.split, limit=args.limit)
-    examples = make_examples(labels, seed=args.seed)
+    data_root = args.data_root or DATASET_ROOTS[args.dataset]
+    images, labels, class_names = load_cifar_split(data_root, dataset=args.dataset, split=args.split, limit=args.limit)
+    examples = make_examples(labels, seed=args.seed, class_names=class_names)
     records = []
     for image, ex in zip(images, examples):
-        prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=False)
-        rev_prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=True)
+        prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=False, class_names=class_names)
+        rev_prompts = candidate_prompts(ex.label, ex.distractor, reversed_task=True, class_names=class_names)
         all_prompts = prompts + rev_prompts + [ex.negation, ex.reversed_negation, ex.normal]
         image_feat = _encode_image(model, processor, image, device)
         text_feat = _encode_text(model, processor, all_prompts, device)
@@ -71,10 +73,10 @@ def main() -> None:
                 "index": ex.index,
                 "label": ex.label,
                 "distractor": ex.distractor,
-                "nc_pred": int(torch.argmax(sims[: len(CLASS_NAMES)]).cpu()),
-                "rnc_pred": int(torch.argmax(sims[len(CLASS_NAMES) : 2 * len(CLASS_NAMES)]).cpu()),
+                "nc_pred": int(torch.argmax(sims[: len(class_names)]).cpu()),
+                "rnc_pred": int(torch.argmax(sims[len(class_names) : 2 * len(class_names)]).cpu()),
                 "nc_true_score": float(sims[ex.label].cpu()),
-                "rnc_true_score": float(sims[len(CLASS_NAMES) + ex.label].cpu()),
+                "rnc_true_score": float(sims[len(class_names) + ex.label].cpu()),
                 "pair_nc_score": float(sims[-3].cpu()),
                 "pair_rnc_score": float(sims[-2].cpu()),
                 "normal_score": float(sims[-1].cpu()),
@@ -83,7 +85,8 @@ def main() -> None:
 
     artifact = {
         "method": "clip_baseline",
-        "experiment": "cifar10_template_negation",
+        "experiment": f"{args.dataset}_template_negation",
+        "dataset": args.dataset,
         "split": args.split,
         "num_examples": len(records),
         "trainable_params": 0,

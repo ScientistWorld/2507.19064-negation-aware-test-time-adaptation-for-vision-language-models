@@ -13,4 +13,5 @@ The paper studies negation understanding in vision-language models, where models
 
 - Table VI reports CIFAR-10 negation-conditioned top-1 accuracy improving from 64.44 for CLIP to 87.22 for CLIP+NEAT.
 - Table VI reports CIFAR-10 reversed negation target error decreasing from 22.83 for CLIP to 2.24 for CLIP+NEAT.
+- Table VI reports CIFAR-100 negation-conditioned top-1 accuracy improving from 49.30 for CLIP to 57.96 for CLIP+NEAT, with reversed negation target error decreasing from 8.29 to 0.44.
 - The method updates only normalization-layer parameters in the textual encoder.
