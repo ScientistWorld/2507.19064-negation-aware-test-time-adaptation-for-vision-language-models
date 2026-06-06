@@ -7,15 +7,28 @@
       "metrics": {
         "nc_top1_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Top-1 accuracy on true negation-conditioned CIFAR prompts."
+        },
+        "nc_macro_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean per-class recall, catching methods that overfit frequent or easy classes."
+        },
+        "nc_prediction_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Percentage of CIFAR classes predicted at least once, penalizing collapsed prediction shortcuts."
         },
         "rnc_target_error_rate": {
           "higher_is_better": false,
-          "coefficient": -0.7
+          "coefficient": -0.7,
+          "description": "Rate at which reversed-negation prompts still select the true image class."
         },
         "trainable_param_percent": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
         }
       },
       "results": {
@@ -40,15 +53,28 @@
       "metrics": {
         "nc_top1_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Top-1 accuracy on true negation-conditioned CIFAR prompts."
+        },
+        "nc_macro_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean per-class recall, catching methods that overfit frequent or easy classes."
+        },
+        "nc_prediction_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Percentage of CIFAR classes predicted at least once, penalizing collapsed prediction shortcuts."
         },
         "rnc_target_error_rate": {
           "higher_is_better": false,
-          "coefficient": -0.7
+          "coefficient": -0.7,
+          "description": "Rate at which reversed-negation prompts still select the true image class."
         },
         "trainable_param_percent": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
         }
       },
       "results": {
@@ -73,63 +99,88 @@
       "metrics": {
         "i2t_r@1": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Image-to-text recall at rank 1 on negated COCO retrieval queries."
         },
         "i2t_r@5": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Image-to-text recall at rank 5 on negated COCO retrieval queries."
         },
         "i2t_r@10": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Image-to-text recall at rank 10 on negated COCO retrieval queries."
         },
         "t2i_r@1": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Text-to-image recall at rank 1 on negated COCO retrieval queries."
         },
         "t2i_r@5": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Text-to-image recall at rank 5 on negated COCO retrieval queries."
         },
         "t2i_r@10": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Text-to-image recall at rank 10 on negated COCO retrieval queries."
         },
         "rsum": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Sum of bidirectional recall metrics on negated COCO retrieval."
+        },
+        "directional_recall_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Absolute gap between mean text-to-image and image-to-text negated retrieval recall."
         },
         "normal_rsum": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Sum of bidirectional recall metrics on ordinary non-negated COCO retrieval."
         },
         "normal_i2t_r@1": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Image-to-text recall at rank 1 on ordinary COCO retrieval queries."
         },
         "normal_i2t_r@5": {
           "higher_is_better": true,
-          "coefficient": 0.05
+          "coefficient": 0.05,
+          "description": "Image-to-text recall at rank 5 on ordinary COCO retrieval queries."
         },
         "normal_i2t_r@10": {
           "higher_is_better": true,
-          "coefficient": 0.03
+          "coefficient": 0.03,
+          "description": "Image-to-text recall at rank 10 on ordinary COCO retrieval queries."
         },
         "normal_t2i_r@1": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Text-to-image recall at rank 1 on ordinary COCO retrieval queries."
         },
         "normal_t2i_r@5": {
           "higher_is_better": true,
-          "coefficient": 0.05
+          "coefficient": 0.05,
+          "description": "Text-to-image recall at rank 5 on ordinary COCO retrieval queries."
         },
         "normal_t2i_r@10": {
           "higher_is_better": true,
-          "coefficient": 0.03
+          "coefficient": 0.03,
+          "description": "Text-to-image recall at rank 10 on ordinary COCO retrieval queries."
+        },
+        "normal_directional_recall_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.02,
+          "description": "Absolute gap between mean text-to-image and image-to-text ordinary retrieval recall."
         },
         "trainable_param_percent": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
         }
       },
       "results": {

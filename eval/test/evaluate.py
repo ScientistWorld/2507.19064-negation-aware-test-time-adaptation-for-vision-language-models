@@ -98,13 +98,44 @@ def _score_cifar_artifact(artifact: dict[str, Any], slice_name: str) -> dict[str
     n = len(records)
     nc_correct = sum(int(row["nc_pred"] == row["label"]) for row in records)
     rnc_target_errors = sum(int(row["rnc_pred"] == row["label"]) for row in records)
+    class_count = _class_count(artifact, records)
     trainable = float(artifact.get("trainable_params", 0))
     total = float(artifact.get("total_params", 1))
     return {
         "nc_top1_accuracy": 100.0 * nc_correct / n,
+        "nc_macro_accuracy": _macro_accuracy(records, class_count),
+        "nc_prediction_coverage": _prediction_coverage(records, class_count),
         "rnc_target_error_rate": 100.0 * rnc_target_errors / n,
         "trainable_param_percent": 100.0 * trainable / total,
     }
+
+
+def _class_count(artifact: dict[str, Any], records: list[dict[str, Any]]) -> int:
+    dataset = artifact.get("dataset")
+    if dataset == "cifar10":
+        return 10
+    if dataset == "cifar100":
+        return 100
+    labels = [int(row["label"]) for row in records]
+    preds = [int(row["nc_pred"]) for row in records]
+    return max(labels + preds) + 1
+
+
+def _macro_accuracy(records: list[dict[str, Any]], class_count: int) -> float:
+    recalls = []
+    for label in range(class_count):
+        rows = [row for row in records if int(row["label"]) == label]
+        if rows:
+            correct = sum(int(row["nc_pred"] == row["label"]) for row in rows)
+            recalls.append(correct / len(rows))
+    if not recalls:
+        raise ValueError("no labels available for macro accuracy")
+    return 100.0 * sum(recalls) / len(recalls)
+
+
+def _prediction_coverage(records: list[dict[str, Any]], class_count: int) -> float:
+    predicted = {int(row["nc_pred"]) for row in records}
+    return 100.0 * len(predicted) / class_count
 
 
 def _query_indices(count: int, prefix: str, slice_name: str) -> list[int]:
@@ -139,6 +170,9 @@ def _score_retrieval_block(block: dict[str, Any], prefix: str, split_prefix: str
         metrics[f"{prefix}t2i_r@{k}"] = _recall_from_topk(block["t2i_top"], block["text_to_image"], t2i_queries, k)
         metrics[f"{prefix}i2t_r@{k}"] = _recall_from_topk(block["i2t_top"], block["image_to_text"], i2t_queries, k)
     metrics[f"{prefix}rsum"] = sum(metrics[f"{prefix}{direction}_r@{k}"] for direction in ("t2i", "i2t") for k in (1, 5, 10))
+    t2i_mean = sum(metrics[f"{prefix}t2i_r@{k}"] for k in (1, 5, 10)) / 3.0
+    i2t_mean = sum(metrics[f"{prefix}i2t_r@{k}"] for k in (1, 5, 10)) / 3.0
+    metrics[f"{prefix}directional_recall_gap"] = abs(t2i_mean - i2t_mean)
     return metrics
 
 
@@ -181,7 +215,7 @@ def main() -> None:
         experiment, method, metrics = score_artifact(artifact_path, SLICE)
         experiments.setdefault(experiment, {"results": {}})["results"][method] = metrics
 
-    scores = {"experiments": experiments}
+    scores = {"_slice": SLICE, "experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))

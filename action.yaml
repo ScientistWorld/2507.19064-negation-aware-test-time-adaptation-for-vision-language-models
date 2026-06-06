@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added CIFAR macro/coverage shortcut checks, COCO directional-gap checks, score slice markers, and metric descriptions. Notes: runner should refresh train/test scores and verify new metric keys."
