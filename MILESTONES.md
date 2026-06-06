@@ -14,5 +14,9 @@
 - CLIP+NEAT improved negation-conditioned accuracy from 85.85% to 86.74% and reduced reversed-negation target error from 3.10% to 2.31%.
 - Added CIFAR-100 as a second Table VI setting for the next `core_claim_plus` job.
 
+### [2026-06-06 06:12] - core_claim
+- CIFAR-100 default NEAT run completed on 2,000 examples but did not improve the primary metric.
+- Kept milestone at `core_claim` and prepared a CIFAR-100 NEAT hyperparameter sweep using the same paper losses.
+
 ## Stop Justification
-- Not stopped. A CIFAR-100 run is being submitted to test `core_claim_plus`.
+- Not stopped. A CIFAR-100 hyperparameter sweep is being submitted to test whether a second Table VI setting can support `core_claim_plus`.

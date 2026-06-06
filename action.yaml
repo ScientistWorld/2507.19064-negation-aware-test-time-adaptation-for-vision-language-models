@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run CIFAR-100 template negation on 2,000 examples to extend the NEAT reproduction beyond CIFAR-10."
+notes: "Run a CIFAR-100 NEAT hyperparameter sweep on 5,000 examples after default adaptation failed to improve top-1."

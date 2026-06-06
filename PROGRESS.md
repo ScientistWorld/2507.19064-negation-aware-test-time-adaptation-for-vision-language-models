@@ -16,7 +16,7 @@ Job `c4a14461-d84` completed the full CIFAR-10 test split. Frozen CLIP scored 85
 
 ## Remaining
 
-CIFAR-100 support has been added as a second Table VI setting; the next job runs a 2,000-example CIFAR-100 adaptation to test `core_claim_plus`.
+CIFAR-100 support has been added as a second Table VI setting. The first 2,000-example CIFAR-100 run improved only the reversed-negation constraint and slightly reduced top-1 accuracy, so the next job sweeps stronger NEAT learning rates and epoch counts before deciding whether `core_claim_plus` is supported.
 
 ## Issues
 
@@ -27,6 +27,8 @@ Job `7d987d60-54a` failed with `ModuleNotFoundError: No module named 'data'` fro
 Job `32cfdad5-376` failed with `AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'norm'`; baseline and NEAT now explicitly call CLIP's vision/text encoders and projection layers instead of relying on version-sensitive `get_*_features` wrappers.
 
 The 1,000-example run improved both scored metrics. The effect is small because the HuggingFace CLIP baseline on this deterministic CIFAR-10 prompt setup is already much stronger than the paper's reported CLIP baseline.
+
+Job `cd2a3d81-5fc` showed that default CIFAR-100 adaptation was too weak for the benefit metric: frozen CLIP scored 62.35% NC top-1 and 1.45% RNC target-error, while default CLIP+NEAT scored 62.30% and 1.40%. This is not enough for `core_claim_plus`, so stronger NEAT hyperparameters are being tested without changing the algorithm.
 
 ## Deviations from Paper
 

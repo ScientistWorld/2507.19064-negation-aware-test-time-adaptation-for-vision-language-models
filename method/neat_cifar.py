@@ -166,7 +166,7 @@ def adapt_neat(args: argparse.Namespace) -> dict:
     }
 
 
-def predict(args: argparse.Namespace, state: dict, method_name: str) -> dict:
+def predict(args: argparse.Namespace, state: dict) -> dict:
     model: CLIPModel = state["model"]
     processor: CLIPProcessor = state["processor"]
     images = state["images"]
@@ -201,7 +201,7 @@ def predict(args: argparse.Namespace, state: dict, method_name: str) -> dict:
         )
 
     artifact = {
-        "method": method_name,
+        "method": args.method_name,
         "experiment": f"{args.dataset}_template_negation",
         "dataset": args.dataset,
         "split": args.split,
@@ -237,10 +237,11 @@ def main() -> None:
     parser.add_argument("--lambda-tri", type=float, default=5.0)
     parser.add_argument("--sr-weight", type=float, default=1.0)
     parser.add_argument("--tri-weight", type=float, default=0.1)
+    parser.add_argument("--method-name", default="clip_neat")
     args = parser.parse_args()
 
     state = adapt_neat(args)
-    predict(args, state, "clip_neat")
+    predict(args, state)
 
 
 if __name__ == "__main__":
