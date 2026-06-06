@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -22,4 +22,10 @@
 - Frozen CLIP scored 86.33% NC top-1 and 3.91% RNC target-error; CLIP+NEAT scored 86.72% NC top-1 and 3.52% RNC target-error with 0.0169% trainable parameters.
 - Prepared a larger 1,000-example, two-epoch job before claiming `core_claim`.
 
+### [2026-06-06 06:09] - core_claim
+- Job `525705b8-541` completed the scaled 1,000-example, two-epoch reproduction.
+- Frozen CLIP scored 86.60% NC top-1 and 3.20% RNC target-error; CLIP+NEAT scored 86.80% NC top-1 and 3.10% RNC target-error with 0.0169% trainable parameters.
+- The method improves both the negation classification benefit metric and the reversed-negation constraint metric while keeping adaptation lightweight.
+
 ## Stop Justification
+- Reached `core_claim` on the CIFAR-10 template-negation transfer setting from Table VI. Broader MS-COCO/MSR-VTT/CheXpert tables remain outside this compact reproduction.

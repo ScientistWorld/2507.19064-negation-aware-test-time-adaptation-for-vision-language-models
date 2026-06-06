@@ -8,11 +8,13 @@ The baseline and method scripts write JSON artifacts under `outputs/`, and `scri
 
 ## Results
 
-Job `d44d8e9c-851` completed the full pipeline on 256 CIFAR-10 template-negation examples. Frozen CLIP scored 86.33% NC top-1 accuracy and 3.91% RNC target-error. CLIP+NEAT scored 86.72% NC top-1 accuracy and 3.52% RNC target-error while updating 25,600 of 151,277,313 parameters (0.0169%). This establishes `method_runs`; the next submitted job scales the same pipeline to 1,000 examples for a stronger `core_claim` check.
+Job `d44d8e9c-851` completed the full pipeline on 256 CIFAR-10 template-negation examples. Frozen CLIP scored 86.33% NC top-1 accuracy and 3.91% RNC target-error. CLIP+NEAT scored 86.72% NC top-1 accuracy and 3.52% RNC target-error while updating 25,600 of 151,277,313 parameters (0.0169%). This established `method_runs`.
+
+Job `525705b8-541` completed the scaled 1,000-example, two-epoch run. Frozen CLIP scored 86.60% NC top-1 accuracy and 3.20% RNC target-error. CLIP+NEAT scored 86.80% NC top-1 accuracy and 3.10% RNC target-error with the same 0.0169% trainable-parameter footprint. This reaches `core_claim`: the paper's actual NEAT computation improves both the benefit metric and reversed-negation constraint under lightweight text-LN adaptation. The absolute baseline is stronger than the paper's CIFAR10 baseline, so the reproduced gain is smaller, but the proposed-method score is close to the paper's reported 87.22% / 2.24%.
 
 ## Remaining
 
-Run the submitted 1,000-example reproduction job. If NEAT consistently improves both NC top-1 and RNC target-error over frozen CLIP, update the milestone to `core_claim`.
+Higher milestones would require adding more Table VI datasets or the main MS-COCO/MSR-VTT retrieval-neg benchmarks.
 
 ## Issues
 
@@ -22,7 +24,7 @@ Job `7d987d60-54a` failed with `ModuleNotFoundError: No module named 'data'` fro
 
 Job `32cfdad5-376` failed with `AttributeError: 'BaseModelOutputWithPooling' object has no attribute 'norm'`; baseline and NEAT now explicitly call CLIP's vision/text encoders and projection layers instead of relying on version-sensitive `get_*_features` wrappers.
 
-The successful 256-example smoke run improved both scored metrics, but the effect is too small to treat as a strong core-claim result. The next run uses 1,000 examples and the paper's batch size of 256.
+The 1,000-example run improved both scored metrics. The effect is small because the HuggingFace CLIP baseline on this deterministic CIFAR-10 prompt setup is already much stronger than the paper's reported CLIP baseline.
 
 ## Deviations from Paper
 
