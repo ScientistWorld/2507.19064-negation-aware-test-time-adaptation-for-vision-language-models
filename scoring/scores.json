@@ -3,13 +3,13 @@
     "cifar10_template_negation": {
       "results": {
         "clip_baseline": {
-          "nc_top1_accuracy": 86.6,
-          "rnc_target_error_rate": 3.2,
+          "nc_top1_accuracy": 85.85,
+          "rnc_target_error_rate": 3.1,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
-          "nc_top1_accuracy": 86.8,
-          "rnc_target_error_rate": 3.1,
+          "nc_top1_accuracy": 86.74,
+          "rnc_target_error_rate": 2.31,
           "trainable_param_percent": 0.016922563927348446
         }
       }
