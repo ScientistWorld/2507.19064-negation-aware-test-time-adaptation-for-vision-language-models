@@ -8,7 +8,7 @@ The baseline and method scripts write JSON artifacts under `outputs/`, and `scri
 
 Added a COCO Retrieval-Neg track using the paper's released negated-caption CSVs and COCO val2017 images. It writes retrieval artifacts for both negated and normal COCO retrieval so the evaluator can measure the benefit and preservation constraints from method outputs.
 
-The final evaluator covers CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg from saved artifacts. `eval/` remains independent from `method/`, and `python validate.py --compare` passes on the final score set.
+The evaluator covers CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg from saved artifacts. `eval/` remains independent from `method/`, and target labels/mappings are now reconstructed from tracked data rather than trusted from method outputs.
 
 The canonical, train-slice, and held-out test-slice evaluators now emit every declared metric for the covered experiments, including macro accuracy and prediction entropy for CIFAR and directional recall gaps for COCO retrieval.
 
@@ -28,11 +28,11 @@ Job `87efcb0d-8ee` completed the 500-image COCO Retrieval-Neg smoke run. Frozen 
 
 Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run. Frozen CLIP scored 327.14 negated retrieval `rsum`, closely matching the paper's 326.47 baseline, and 359.57 normal retrieval `normal_rsum`, closely matching the paper's 359.54. CLIP+NEAT scored 344.38 negated retrieval `rsum` and 361.52 normal retrieval `normal_rsum`, improving both the benefit metric and the normal-retrieval preservation constraint while adapting 0.0162% of parameters. The reproduced NEAT gain is smaller than the paper's reported 356.01 `rsum`, but the direction and constraint behavior are reproduced at the full COCO scale.
 
-The final packaging pass regenerated all score files from saved artifacts. `scoring/scores.json` reports three experiments and six method entries: CIFAR-10, CIFAR-100, and COCO Retrieval-Neg for frozen CLIP and CLIP+NEAT. `python validate.py --compare` passes after regeneration.
+The 2026-06-06 integrity pass found COCO method/evaluation fidelity issues after the completed secondary-claim run. The COCO implementation now adapts the final text LayerNorm, uses the paired-vs-hardest visual semantic reversion loss, and `scripts/run.sh` regenerates artifacts before scoring. A corrected full COCO rerun is pending, so the current self-reported milestone is conservatively reset to `method_runs` until that job completes.
 
 ## Remaining
 
-The reusable environment now covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and the full 5,000-image MS-COCO Retrieval-Neg benchmark from Table II. Broader reproduction would add MSR-VTT Retrieval-Neg, MCQ-Neg, VOC2007, BLIP backbone experiments, CheXpert medical experiments, online TTA comparisons, and ablations.
+The reusable environment covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and the full 5,000-image MS-COCO Retrieval-Neg benchmark from Table II. The corrected COCO rerun is the immediate remaining task before restoring the higher milestone. Broader reproduction would add MSR-VTT Retrieval-Neg, MCQ-Neg, VOC2007, BLIP backbone experiments, CheXpert medical experiments, online TTA comparisons, and ablations.
 
 ## Issues
 
@@ -55,6 +55,10 @@ The COCO target is listed in `scoring/reference.json`, `scoring/TARGETS.md`, `sc
 The first COCO smoke artifacts assumed a fixed five captions per image when constructing image-to-text targets. The released CSV has 13 rows with more than five captions, so `data/clip_retrieval.py` now builds exact target lists from `text_to_image`; job `91779725-3e4` regenerated corrected full COCO artifacts with that mapping.
 
 The validator status line reports an incorrect aggregate count for `scores.json`, but the detailed comparison and direct JSON inspection show three experiments and six method entries. The structural and comparison checks all pass.
+
+The post-audit evaluator no longer trusts `label`, `text_to_image`, or `image_to_text` fields embedded in method artifacts. CIFAR labels and COCO retrieval targets are reloaded from `data/`, so future method outputs cannot improve scores by altering ground-truth fields.
+
+The local post-audit smoke evaluation was run on the existing pre-patch COCO artifacts only to verify the independent-target evaluator. Corrected COCO method scores require the submitted GPU rerun.
 
 ## Deviations from Paper
 

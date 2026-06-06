@@ -205,6 +205,7 @@ def predict(args: argparse.Namespace, state: dict) -> dict:
         "experiment": f"{args.dataset}_template_negation",
         "dataset": args.dataset,
         "split": args.split,
+        "seed": args.seed,
         "num_examples": len(records),
         "trainable_params": state["trainable_params"],
         "total_params": state["total_params"],

@@ -8,6 +8,8 @@ evaluation queries. It never imports from method/.
 from __future__ import annotations
 
 import argparse
+import ast
+import csv
 import hashlib
 import json
 import math
@@ -18,6 +20,8 @@ from typing import Any
 SLICE = "train"
 SCORES_TRAIN = Path("scoring/scores_train.json")
 REFERENCE = Path("scoring/reference.json")
+NEGATED_CSV = Path("data/negbench/COCO_val_negated_retrieval_llama3.1_rephrased_affneg_true_logic_inversion.csv")
+NORMAL_CSV = Path("data/negbench/COCO_val_retrieval.csv")
 
 
 def _stable_bucket(parts: list[Any], buckets: int = 2) -> int:
@@ -80,14 +84,38 @@ def _artifact_method(artifact: dict[str, Any]) -> str:
     return str(artifact["method"])
 
 
-def _filter_records(artifact: dict[str, Any], slice_name: str) -> list[dict[str, Any]]:
+def _cifar_truth_by_index(artifact: dict[str, Any]) -> dict[int, tuple[int, int]]:
+    from data.cifar_negation import DATASET_ROOTS, load_cifar_split, make_examples
+
+    dataset = artifact.get("dataset", "cifar10")
+    split = artifact.get("split", "test")
+    max_index = max(int(row["index"]) for row in artifact["records"])
+    _, labels, class_names = load_cifar_split(DATASET_ROOTS[dataset], dataset=dataset, split=split, limit=max_index + 1)
+    examples = make_examples(labels, seed=int(artifact.get("seed", 0)), class_names=class_names)
+    return {example.index: (int(example.label), int(example.distractor)) for example in examples}
+
+
+def _filter_records(
+    artifact: dict[str, Any],
+    slice_name: str,
+    truth_by_index: dict[int, tuple[int, int]],
+) -> list[dict[str, Any]]:
     bucket = _want_bucket(slice_name)
     experiment = artifact.get("experiment", "")
     records = artifact["records"]
     selected = [
         row
         for row in records
-        if _stable_bucket([experiment, row.get("index"), row.get("label"), row.get("distractor"), "cifar-v1"]) == bucket
+        if _stable_bucket(
+            [
+                experiment,
+                row.get("index"),
+                truth_by_index[int(row["index"])][0],
+                truth_by_index[int(row["index"])][1],
+                "cifar-v1",
+            ]
+        )
+        == bucket
     ]
     if not selected:
         raise ValueError(f"{artifact.get('method')} {experiment} has no {slice_name} records")
@@ -95,39 +123,44 @@ def _filter_records(artifact: dict[str, Any], slice_name: str) -> list[dict[str,
 
 
 def _score_cifar_artifact(artifact: dict[str, Any], slice_name: str) -> dict[str, float]:
-    records = _filter_records(artifact, slice_name)
+    truth_by_index = _cifar_truth_by_index(artifact)
+    records = _filter_records(artifact, slice_name, truth_by_index)
     n = len(records)
-    nc_correct = sum(int(row["nc_pred"] == row["label"]) for row in records)
-    rnc_target_errors = sum(int(row["rnc_pred"] == row["label"]) for row in records)
-    class_count = _class_count(artifact, records)
+    nc_correct = sum(int(row["nc_pred"] == truth_by_index[int(row["index"])][0]) for row in records)
+    rnc_target_errors = sum(int(row["rnc_pred"] == truth_by_index[int(row["index"])][0]) for row in records)
+    class_count = _class_count(artifact, records, truth_by_index)
     trainable = float(artifact.get("trainable_params", 0))
     total = float(artifact.get("total_params", 1))
     return {
         "nc_top1_accuracy": 100.0 * nc_correct / n,
-        "nc_macro_accuracy": _macro_accuracy(records, class_count),
+        "nc_macro_accuracy": _macro_accuracy(records, class_count, truth_by_index),
         "nc_prediction_entropy": _prediction_entropy(records, class_count),
         "rnc_target_error_rate": 100.0 * rnc_target_errors / n,
         "trainable_param_percent": 100.0 * trainable / total,
     }
 
 
-def _class_count(artifact: dict[str, Any], records: list[dict[str, Any]]) -> int:
+def _class_count(
+    artifact: dict[str, Any],
+    records: list[dict[str, Any]],
+    truth_by_index: dict[int, tuple[int, int]],
+) -> int:
     dataset = artifact.get("dataset")
     if dataset == "cifar10":
         return 10
     if dataset == "cifar100":
         return 100
-    labels = [int(row["label"]) for row in records]
+    labels = [truth_by_index[int(row["index"])][0] for row in records]
     preds = [int(row["nc_pred"]) for row in records]
     return max(labels + preds) + 1
 
 
-def _macro_accuracy(records: list[dict[str, Any]], class_count: int) -> float:
+def _macro_accuracy(records: list[dict[str, Any]], class_count: int, truth_by_index: dict[int, tuple[int, int]]) -> float:
     recalls = []
     for label in range(class_count):
-        rows = [row for row in records if int(row["label"]) == label]
+        rows = [row for row in records if truth_by_index[int(row["index"])][0] == label]
         if rows:
-            correct = sum(int(row["nc_pred"] == row["label"]) for row in rows)
+            correct = sum(int(row["nc_pred"] == truth_by_index[int(row["index"])][0]) for row in rows)
             recalls.append(correct / len(rows))
     if not recalls:
         raise ValueError("no labels available for macro accuracy")
@@ -172,12 +205,14 @@ def _recall_from_topk(
 
 
 def _score_retrieval_block(block: dict[str, Any], prefix: str, split_prefix: str, slice_name: str) -> dict[str, float]:
+    text_to_image = block["text_to_image"]
+    image_to_text = block["image_to_text"]
     metrics: dict[str, float] = {}
     t2i_queries = _query_indices(len(block["t2i_top"]), f"{split_prefix}:t2i", slice_name)
     i2t_queries = _query_indices(len(block["i2t_top"]), f"{split_prefix}:i2t", slice_name)
     for k in (1, 5, 10):
-        metrics[f"{prefix}t2i_r@{k}"] = _recall_from_topk(block["t2i_top"], block["text_to_image"], t2i_queries, k)
-        metrics[f"{prefix}i2t_r@{k}"] = _recall_from_topk(block["i2t_top"], block["image_to_text"], i2t_queries, k)
+        metrics[f"{prefix}t2i_r@{k}"] = _recall_from_topk(block["t2i_top"], text_to_image, t2i_queries, k)
+        metrics[f"{prefix}i2t_r@{k}"] = _recall_from_topk(block["i2t_top"], image_to_text, i2t_queries, k)
     metrics[f"{prefix}rsum"] = sum(metrics[f"{prefix}{direction}_r@{k}"] for direction in ("t2i", "i2t") for k in (1, 5, 10))
     t2i_mean = sum(metrics[f"{prefix}t2i_r@{k}"] for k in (1, 5, 10)) / 3.0
     i2t_mean = sum(metrics[f"{prefix}i2t_r@{k}"] for k in (1, 5, 10)) / 3.0
@@ -187,13 +222,35 @@ def _score_retrieval_block(block: dict[str, Any], prefix: str, split_prefix: str
 
 def _score_coco_artifact(artifact: dict[str, Any], slice_name: str) -> dict[str, float]:
     experiment = artifact.get("experiment", "coco_retrieval_neg")
-    metrics = _score_retrieval_block(artifact["retrieval"], "", f"{experiment}:neg", slice_name)
+    retrieval = dict(artifact["retrieval"])
+    retrieval.update(_coco_targets(NEGATED_CSV, artifact, require_components=True))
+    metrics = _score_retrieval_block(retrieval, "", f"{experiment}:neg", slice_name)
     if "normal_retrieval" in artifact:
-        metrics.update(_score_retrieval_block(artifact["normal_retrieval"], "normal_", f"{experiment}:normal", slice_name))
+        normal_retrieval = dict(artifact["normal_retrieval"])
+        normal_retrieval.update(_coco_targets(NORMAL_CSV, artifact, require_components=False))
+        metrics.update(_score_retrieval_block(normal_retrieval, "normal_", f"{experiment}:normal", slice_name))
     trainable = float(artifact.get("trainable_params", 0))
     total = float(artifact.get("total_params", 1))
     metrics["trainable_param_percent"] = 100.0 * trainable / total
     return metrics
+
+
+def _coco_targets(csv_path: Path, artifact: dict[str, Any], require_components: bool) -> dict[str, Any]:
+    text_to_image: list[int] = []
+    with Path(csv_path).open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        for image_index, row in enumerate(reader):
+            if image_index >= int(artifact["num_images"]):
+                break
+            captions = ast.literal_eval(row["captions"])
+            if not isinstance(captions, list):
+                raise ValueError(f"Expected list-valued captions in {csv_path}")
+            text_to_image.extend([image_index] * len(captions))
+    image_count = int(artifact["num_images"])
+    image_to_text = [[] for _ in range(image_count)]
+    for text_index, image_index in enumerate(text_to_image):
+        image_to_text[image_index].append(text_index)
+    return {"text_to_image": text_to_image, "image_to_text": image_to_text}
 
 
 def score_artifact(path: Path, slice_name: str) -> tuple[str, str, dict[str, float]]:

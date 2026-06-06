@@ -88,6 +88,7 @@ def main() -> None:
         "experiment": f"{args.dataset}_template_negation",
         "dataset": args.dataset,
         "split": args.split,
+        "seed": args.seed,
         "num_examples": len(records),
         "trainable_params": 0,
         "total_params": total,

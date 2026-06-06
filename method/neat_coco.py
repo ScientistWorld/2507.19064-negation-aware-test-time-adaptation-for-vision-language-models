@@ -22,7 +22,7 @@ def _trainable_layer_norm_parameters(model: CLIPModel) -> tuple[list[torch.nn.Pa
     params: list[torch.nn.Parameter] = []
     for name, param in model.named_parameters():
         param.requires_grad_(False)
-        if name.startswith("text_model.encoder.") and "layer_norm" in name:
+        if name.startswith("text_model.") and ("layer_norm" in name or "final_layer_norm" in name):
             param.requires_grad_(True)
             params.append(param)
     return params, sum(p.numel() for p in params), total
@@ -67,15 +67,17 @@ def adapt(args: argparse.Namespace) -> tuple[CLIPModel, CLIPProcessor, dict]:
                 refined_scores = pos_scores * (1.0 - args.alpha * torch.relu(neg_scores))
                 selected = refined_scores.argmax(dim=1)
                 paired_visual = visual_pool[selected]
+                inv_scores = inv_feat.detach() @ visual_pool.T
+                inv_scores[torch.arange(inv_scores.size(0), device=device), selected] = float("inf")
+                hardest = inv_scores.argmin(dim=1)
+                hard_visual = visual_pool[hardest]
 
             entropy_logits = paired_visual @ text_feat.T / args.tau1
             prob = entropy_logits.softmax(dim=1)
             loss_entropy = -(prob * prob.clamp_min(1e-8).log()).sum(dim=1).mean()
-            sr_scores = inv_feat @ paired_visual.T
-            diagonal = sr_scores.diag().view(sr_scores.size(0), 1)
-            cost = (-sr_scores + diagonal.expand_as(sr_scores)).clamp(min=0)
-            cost = cost.masked_fill(torch.eye(sr_scores.size(0), dtype=torch.bool, device=device), 0)
-            loss_sr = cost.max(dim=1).values.mean() / args.tau2
+            paired_sim = (inv_feat * paired_visual).sum(dim=1)
+            hard_sim = (inv_feat * hard_visual).sum(dim=1)
+            loss_sr = torch.nn.functional.softplus((paired_sim - hard_sim) / args.tau2).mean()
             loss_tri = (
                 args.lambda_tri * torch.linalg.vector_norm(text_feat - pos_feat, dim=1)
                 + (2.0 - torch.linalg.vector_norm(text_feat - inv_feat, dim=1))
@@ -137,6 +139,7 @@ def main() -> None:
         "method": "clip_neat",
         "experiment": "coco_retrieval_neg",
         "dataset": "coco",
+        "image_root": str(args.image_root),
         "num_images": n_images,
         "num_texts": n_texts,
         "caption_counts": caption_counts,

@@ -1,6 +1,5 @@
-# Final verification is complete.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: secondary_claims
-notes: "Final verification passed: scoring, structure, download URLs, train/test split, and method-agnostic docs are ready for gym use."
+milestone: method_runs
+notes: "Rerun full COCO Retrieval-Neg after integrity fixes: independent eval targets, paired-vs-hardest semantic reversion, final text LayerNorm adaptation, and artifact regeneration in run.sh."

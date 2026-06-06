@@ -31,6 +31,7 @@ def build_artifact(args: argparse.Namespace, csv_path: Path, experiment: str, re
         "method": "clip_baseline",
         "experiment": experiment,
         "dataset": "coco",
+        "image_root": str(args.image_root),
         "num_images": len(examples),
         "num_texts": len(captions),
         "caption_counts": [len(example.captions) for example in examples],

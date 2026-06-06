@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -26,3 +26,8 @@
 ### [2026-06-06 08:03] - secondary_claims
 - Completed scorer packaging: `scoring/scores.json`, `scores_train.json`, and `scores_test.json` now include the declared macro-accuracy, prediction-entropy, and directional-recall-gap metrics in addition to the primary and constraint metrics.
 - Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks pass from saved artifacts.
+
+### [2026-06-06 08:18] - method_runs
+- Integrity audit found that the COCO reproduction needed tighter method fidelity before the full-run scores should remain claimed: semantic reversion was using a hinge/max variant, the final text LayerNorm was excluded from adaptation, `run.sh` scored saved artifacts instead of regenerating them, and COCO/CIFAR evaluators trusted target labels stored in method artifacts.
+- Patched COCO NEAT to adapt final text LayerNorm and use a paired-vs-hardest semantic reversion logistic loss, and patched evaluators to reload targets from `data/`.
+- Submitting a corrected full COCO Retrieval-Neg rerun; corrected `secondary_claims` scores are not claimed until that job completes.
