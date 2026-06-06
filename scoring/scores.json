@@ -13,6 +13,20 @@
           "trainable_param_percent": 0.016922563927348446
         }
       }
+    },
+    "cifar100_template_negation": {
+      "results": {
+        "clip_baseline": {
+          "nc_top1_accuracy": 62.35,
+          "rnc_target_error_rate": 1.45,
+          "trainable_param_percent": 0.0
+        },
+        "clip_neat": {
+          "nc_top1_accuracy": 62.3,
+          "rnc_target_error_rate": 1.4,
+          "trainable_param_percent": 0.016922563927348446
+        }
+      }
     }
   }
 }
