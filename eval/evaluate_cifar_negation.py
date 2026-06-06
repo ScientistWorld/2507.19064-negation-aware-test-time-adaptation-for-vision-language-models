@@ -79,9 +79,17 @@ def main() -> None:
 
     artifacts = args.artifacts
     if not artifacts:
-        artifacts = sorted(Path("outputs").glob("*cifar10.json"))
+        canonical = [
+            Path("outputs/clip_baseline_cifar10.json"),
+            Path("outputs/neat_cifar10.json"),
+            Path("outputs/clip_baseline_cifar100.json"),
+            Path("outputs/neat_cifar100.json"),
+            Path("outputs/clip_baseline_coco_retrieval.json"),
+            Path("outputs/neat_coco_retrieval.json"),
+        ]
+        artifacts = [path for path in canonical if path.exists()]
     if not artifacts:
-        raise SystemExit("No artifacts supplied and none found under outputs/*cifar10.json")
+        raise SystemExit("No artifacts supplied and no canonical artifacts found under outputs/")
 
     experiments = {}
     for artifact in artifacts:

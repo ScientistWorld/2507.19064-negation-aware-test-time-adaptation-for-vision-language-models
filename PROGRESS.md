@@ -20,6 +20,8 @@ Job `bc6316ff-91a` completed a CIFAR-100 hyperparameter sweep on 5,000 examples 
 
 The COCO Retrieval-Neg implementation is ready for a GPU smoke test on a 500-image subset. No COCO score is claimed until that submitted job completes.
 
+Continuation audit on 2026-06-06 confirmed that the CIFAR-10 and CIFAR-100 scores in `scoring/scores.json` are recomputed from saved artifacts by `scripts/evaluate.sh`, not copied from the paper. This restores `core_claim_plus` after the reset. The no-argument evaluator now reads all canonical artifacts instead of only CIFAR-10 outputs.
+
 ## Remaining
 
 The reusable environment now covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and has code for the MS-COCO Retrieval-Neg benchmark from Table II. Broader reproduction would scale the COCO run to the full validation set, add MSR-VTT retrieval-neg, and add the medical image setting.
@@ -39,6 +41,8 @@ Job `cd2a3d81-5fc` showed that default CIFAR-100 adaptation was too weak for the
 The CIFAR-100 sweep fixed the weak default by increasing the NEAT adaptation horizon and learning rate. The selected run is recorded as `outputs/neat_cifar100.json`, derived from the completed `outputs/neat_cifar100_lr1e4_e8.json` artifact with provenance preserved in the JSON metadata.
 
 The reported trainable-parameter footprint in this reproduction is higher than the paper's 0.0014% because the HuggingFace CLIP module naming exposes all text-transformer LayerNorm weights in a straightforward way. The code still follows the paper's lightweight text-normalization adaptation constraint, and the scorer records the exact trainable fraction for every artifact.
+
+The COCO target is listed in `scoring/reference.json` and `scoring/TARGETS.md`, but `scoring/scores.json` does not include it yet because the COCO GPU smoke job has not completed in this workspace.
 
 ## Deviations from Paper
 
