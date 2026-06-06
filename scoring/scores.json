@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "cifar10_template_negation": {
+      "results": {
+        "clip_baseline": {
+          "nc_top1_accuracy": 86.328125,
+          "rnc_target_error_rate": 3.90625,
+          "trainable_param_percent": 0.0
+        },
+        "clip_neat": {
+          "nc_top1_accuracy": 86.71875,
+          "rnc_target_error_rate": 3.515625,
+          "trainable_param_percent": 0.016922563927348446
+        }
+      }
+    }
+  }
+}
