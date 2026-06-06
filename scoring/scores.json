@@ -17,13 +17,23 @@
     "cifar100_template_negation": {
       "results": {
         "clip_baseline": {
-          "nc_top1_accuracy": 62.35,
-          "rnc_target_error_rate": 1.45,
+          "nc_top1_accuracy": 62.34,
+          "rnc_target_error_rate": 1.4,
           "trainable_param_percent": 0.0
         },
-        "clip_neat": {
-          "nc_top1_accuracy": 62.3,
-          "rnc_target_error_rate": 1.4,
+        "clip_neat_lr3e5_e4": {
+          "nc_top1_accuracy": 63.12,
+          "rnc_target_error_rate": 0.78,
+          "trainable_param_percent": 0.016922563927348446
+        },
+        "clip_neat_lr1e4_e4": {
+          "nc_top1_accuracy": 64.18,
+          "rnc_target_error_rate": 0.36,
+          "trainable_param_percent": 0.016922563927348446
+        },
+        "clip_neat_lr1e4_e8": {
+          "nc_top1_accuracy": 64.84,
+          "rnc_target_error_rate": 0.28,
           "trainable_param_percent": 0.016922563927348446
         }
       }
