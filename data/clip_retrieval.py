@@ -42,13 +42,15 @@ def encode_texts(
     return torch.cat(feats)
 
 
-def retrieval_topk(scores: torch.Tensor, text_to_image: list[int], captions_per_image: int, topk: int) -> dict:
+def retrieval_topk(scores: torch.Tensor, text_to_image: list[int], topk: int) -> dict:
     n_text, n_image = scores.shape
     k_images = min(topk, n_image)
     k_texts = min(topk, n_text)
     t2i_top = torch.topk(scores, k=k_images, dim=1).indices.cpu().tolist()
     i2t_top = torch.topk(scores.T, k=k_texts, dim=1).indices.cpu().tolist()
-    img_to_text = [[i * captions_per_image + j for j in range(captions_per_image)] for i in range(n_image)]
+    img_to_text = [[] for _ in range(n_image)]
+    for text_index, image_index in enumerate(text_to_image):
+        img_to_text[image_index].append(text_index)
     return {
         "text_to_image": text_to_image,
         "image_to_text": img_to_text,

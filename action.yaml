@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: core_claim_plus
-notes: "Smoke-test added COCO Retrieval-Neg baseline and NEAT adaptation on a 500-image subset, then rescore CIFAR plus COCO artifacts."
+test: false
+milestone: secondary_claims
+notes: "Run corrected COCO Retrieval-Neg baseline and NEAT adaptation on the full 5,000-image validation CSV, then rescore CIFAR plus COCO artifacts."

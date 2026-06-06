@@ -33,10 +33,10 @@ def build_artifact(args: argparse.Namespace, csv_path: Path, experiment: str, re
         "dataset": "coco",
         "num_images": len(examples),
         "num_texts": len(captions),
-        "captions_per_image": len(examples[0].captions),
+        "caption_counts": [len(example.captions) for example in examples],
         "trainable_params": 0,
         "total_params": sum(p.numel() for p in model.parameters()),
-        "retrieval": retrieval_topk(scores, text_to_image, len(examples[0].captions), args.topk),
+        "retrieval": retrieval_topk(scores, text_to_image, args.topk),
     }
     return artifact
 

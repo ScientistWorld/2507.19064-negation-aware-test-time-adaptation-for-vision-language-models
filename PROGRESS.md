@@ -22,9 +22,11 @@ The COCO Retrieval-Neg implementation is ready for a GPU smoke test on a 500-ima
 
 Continuation audit on 2026-06-06 confirmed that the CIFAR-10 and CIFAR-100 scores in `scoring/scores.json` are recomputed from saved artifacts by `scripts/evaluate.sh`, not copied from the paper. This restores `core_claim_plus` after the reset. The no-argument evaluator now reads all canonical artifacts instead of only CIFAR-10 outputs.
 
+Job `87efcb0d-8ee` completed the 500-image COCO Retrieval-Neg smoke run. Frozen CLIP scored 481.79 negated retrieval `rsum` and 502.66 normal retrieval `normal_rsum`; CLIP+NEAT scored 483.31 and 502.78 while updating 0.0162% of parameters. This reproduces the paper's COCO retrieval direction at subset scale and reaches `secondary_claims`.
+
 ## Remaining
 
-The reusable environment now covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and has code for the MS-COCO Retrieval-Neg benchmark from Table II. Broader reproduction would scale the COCO run to the full validation set, add MSR-VTT retrieval-neg, and add the medical image setting.
+The reusable environment now covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and a subset-scale MS-COCO Retrieval-Neg benchmark from Table II. The next job scales COCO to the full 5,000-image validation CSV; broader reproduction would add MSR-VTT retrieval-neg and the medical image setting.
 
 ## Issues
 
@@ -42,7 +44,9 @@ The CIFAR-100 sweep fixed the weak default by increasing the NEAT adaptation hor
 
 The reported trainable-parameter footprint in this reproduction is higher than the paper's 0.0014% because the HuggingFace CLIP module naming exposes all text-transformer LayerNorm weights in a straightforward way. The code still follows the paper's lightweight text-normalization adaptation constraint, and the scorer records the exact trainable fraction for every artifact.
 
-The COCO target is listed in `scoring/reference.json` and `scoring/TARGETS.md`, but `scoring/scores.json` does not include it yet because the COCO GPU smoke job has not completed in this workspace.
+The COCO target is now listed in `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/scores.json` from the completed smoke run.
+
+The first COCO smoke artifacts assumed a fixed five captions per image when constructing image-to-text targets. The released CSV has 13 rows with more than five captions, so `data/clip_retrieval.py` now builds exact target lists from `text_to_image`; the full COCO job will regenerate corrected artifacts.
 
 ## Deviations from Paper
 

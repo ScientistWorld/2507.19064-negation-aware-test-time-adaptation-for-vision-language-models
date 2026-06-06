@@ -98,7 +98,7 @@ def adapt(args: argparse.Namespace) -> tuple[CLIPModel, CLIPProcessor, dict]:
     return model, processor, state
 
 
-def score_retrieval(args: argparse.Namespace, model: CLIPModel, processor: CLIPProcessor, csv_path: Path, require_components: bool) -> tuple[dict, int, int, int]:
+def score_retrieval(args: argparse.Namespace, model: CLIPModel, processor: CLIPProcessor, csv_path: Path, require_components: bool) -> tuple[dict, int, int, list[int]]:
     device = _device()
     examples = load_coco_retrieval(csv_path, args.image_root, args.limit, require_components=require_components)
     images = load_images(examples)
@@ -106,7 +106,7 @@ def score_retrieval(args: argparse.Namespace, model: CLIPModel, processor: CLIPP
     image_features = encode_images(model, processor, images, args.image_batch_size, device).to(device)
     text_features = encode_texts(model, processor, captions, args.text_batch_size, device, grad=False).to(device)
     scores = text_features @ image_features.T
-    return retrieval_topk(scores, text_to_image, len(examples[0].captions), args.topk), len(examples), len(captions), len(examples[0].captions)
+    return retrieval_topk(scores, text_to_image, args.topk), len(examples), len(captions), [len(example.captions) for example in examples]
 
 
 def main() -> None:
@@ -131,7 +131,7 @@ def main() -> None:
     args = parser.parse_args()
 
     model, processor, state = adapt(args)
-    neg_retrieval, n_images, n_texts, cpi = score_retrieval(args, model, processor, args.negated_csv, True)
+    neg_retrieval, n_images, n_texts, caption_counts = score_retrieval(args, model, processor, args.negated_csv, True)
     normal_retrieval, _, _, _ = score_retrieval(args, model, processor, args.normal_csv, False)
     artifact = {
         "method": "clip_neat",
@@ -139,7 +139,7 @@ def main() -> None:
         "dataset": "coco",
         "num_images": n_images,
         "num_texts": n_texts,
-        "captions_per_image": cpi,
+        "caption_counts": caption_counts,
         "trainable_params": state["trainable_params"],
         "total_params": state["total_params"],
         "history": state["history"],

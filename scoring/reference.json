@@ -103,6 +103,30 @@
           "higher_is_better": true,
           "coefficient": 0.3
         },
+        "normal_i2t_r@1": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "normal_i2t_r@5": {
+          "higher_is_better": true,
+          "coefficient": 0.05
+        },
+        "normal_i2t_r@10": {
+          "higher_is_better": true,
+          "coefficient": 0.03
+        },
+        "normal_t2i_r@1": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "normal_t2i_r@5": {
+          "higher_is_better": true,
+          "coefficient": 0.05
+        },
+        "normal_t2i_r@10": {
+          "higher_is_better": true,
+          "coefficient": 0.03
+        },
         "trainable_param_percent": {
           "higher_is_better": false,
           "coefficient": -0.2
@@ -119,6 +143,12 @@
           "t2i_r@10": 59.40,
           "rsum": 326.47,
           "normal_rsum": 359.54,
+          "normal_i2t_r@1": 49.98,
+          "normal_i2t_r@5": 75.02,
+          "normal_i2t_r@10": 83.30,
+          "normal_t2i_r@1": 30.37,
+          "normal_t2i_r@5": 54.76,
+          "normal_t2i_r@10": 66.11,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
@@ -131,6 +161,12 @@
           "t2i_r@10": 65.66,
           "rsum": 356.01,
           "normal_rsum": 364.45,
+          "normal_i2t_r@1": 50.74,
+          "normal_i2t_r@5": 76.02,
+          "normal_i2t_r@10": 83.74,
+          "normal_t2i_r@1": 31.11,
+          "normal_t2i_r@5": 55.89,
+          "normal_t2i_r@10": 66.95,
           "trainable_param_percent": 0.0014
         }
       }
