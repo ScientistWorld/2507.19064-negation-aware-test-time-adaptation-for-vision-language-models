@@ -30,6 +30,12 @@ def _device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def _pooled(output) -> torch.Tensor:
+    if hasattr(output, "pooler_output") and output.pooler_output is not None:
+        return output.pooler_output
+    return output[1]
+
+
 def _encode_images(model: CLIPModel, processor: CLIPProcessor, images: list, batch_size: int, device: torch.device) -> torch.Tensor:
     feats = []
     model.eval()
@@ -37,7 +43,8 @@ def _encode_images(model: CLIPModel, processor: CLIPProcessor, images: list, bat
         for start in range(0, len(images), batch_size):
             batch = images[start : start + batch_size]
             inputs = processor(images=batch, return_tensors="pt").to(device)
-            feat = model.get_image_features(**inputs)
+            output = model.vision_model(pixel_values=inputs["pixel_values"], return_dict=True)
+            feat = model.visual_projection(_pooled(output))
             feats.append(F.normalize(feat, dim=-1).cpu())
     return torch.cat(feats, dim=0)
 
@@ -56,7 +63,12 @@ def _encode_texts(
         for start in range(0, len(texts), batch_size):
             batch = texts[start : start + batch_size]
             inputs = processor(text=batch, return_tensors="pt", padding=True, truncation=True).to(device)
-            feat = model.get_text_features(**inputs)
+            output = model.text_model(
+                input_ids=inputs["input_ids"],
+                attention_mask=inputs.get("attention_mask"),
+                return_dict=True,
+            )
+            feat = model.text_projection(_pooled(output))
             feats.append(F.normalize(feat, dim=-1))
     return torch.cat(feats, dim=0)
 

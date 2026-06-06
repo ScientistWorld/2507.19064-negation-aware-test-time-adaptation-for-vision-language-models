@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry after fixing PYTHONPATH/package imports; run frozen CLIP and NEAT on 256 CIFAR-10 template-negation examples to verify the method and evaluator end to end."
+notes: "Retry after making CLIP feature extraction robust to pooled output objects; run frozen CLIP and NEAT on 256 CIFAR-10 template-negation examples."

@@ -17,16 +17,28 @@ def _device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def _pooled(output) -> torch.Tensor:
+    if hasattr(output, "pooler_output") and output.pooler_output is not None:
+        return output.pooler_output
+    return output[1]
+
+
 def _encode_image(model: CLIPModel, processor: CLIPProcessor, image, device: torch.device) -> torch.Tensor:
     with torch.no_grad():
         inputs = processor(images=[image], return_tensors="pt").to(device)
-        return F.normalize(model.get_image_features(**inputs), dim=-1)
+        output = model.vision_model(pixel_values=inputs["pixel_values"], return_dict=True)
+        return F.normalize(model.visual_projection(_pooled(output)), dim=-1)
 
 
 def _encode_text(model: CLIPModel, processor: CLIPProcessor, texts: list[str], device: torch.device) -> torch.Tensor:
     with torch.no_grad():
         inputs = processor(text=texts, return_tensors="pt", padding=True, truncation=True).to(device)
-        return F.normalize(model.get_text_features(**inputs), dim=-1)
+        output = model.text_model(
+            input_ids=inputs["input_ids"],
+            attention_mask=inputs.get("attention_mask"),
+            return_dict=True,
+        )
+        return F.normalize(model.text_projection(_pooled(output)), dim=-1)
 
 
 def main() -> None:
