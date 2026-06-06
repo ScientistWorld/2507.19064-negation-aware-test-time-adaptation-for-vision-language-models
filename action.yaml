@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run train/test split scoring on the compute node.
+action: submit
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Improvements: added CIFAR macro/coverage shortcut checks, COCO directional-gap checks, score slice markers, and metric descriptions. Notes: runner should refresh train/test scores and verify new metric keys."
+notes: "Run evaluate_train.sh and evaluate_test.sh against all existing outputs artifacts; populate scores_train/test."
