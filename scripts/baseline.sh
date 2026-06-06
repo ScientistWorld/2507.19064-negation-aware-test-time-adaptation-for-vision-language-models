@@ -20,8 +20,16 @@ export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 LIMIT="${1:-1000}"
 DATASET="${2:-cifar10}"
-python baseline/clip_cifar.py \
-    --dataset "$DATASET" \
-    --limit "$LIMIT" \
-    --output "outputs/clip_baseline_${DATASET}.json"
-bash scripts/evaluate.sh "outputs/clip_baseline_${DATASET}.json"
+
+if [ "$DATASET" = "coco" ]; then
+    python baseline/clip_coco_retrieval.py \
+        --limit "$LIMIT" \
+        --output "outputs/clip_baseline_coco_retrieval.json"
+    bash scripts/evaluate.sh "outputs/clip_baseline_coco_retrieval.json"
+else
+    python baseline/clip_cifar.py \
+        --dataset "$DATASET" \
+        --limit "$LIMIT" \
+        --output "outputs/clip_baseline_${DATASET}.json"
+    bash scripts/evaluate.sh "outputs/clip_baseline_${DATASET}.json"
+fi

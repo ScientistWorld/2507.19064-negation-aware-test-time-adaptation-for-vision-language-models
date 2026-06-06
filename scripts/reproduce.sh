@@ -19,9 +19,11 @@ set -e
 cd /home/user
 
 LIMIT="${1:-1000}"
-DATASET="${3:-cifar10}"
+DATASET="${3:-coco}"
 
-if [ "$DATASET" = "cifar100" ]; then
+if [ "$DATASET" = "coco" ]; then
+    DEFAULT_EPOCHS=1
+elif [ "$DATASET" = "cifar100" ]; then
     DEFAULT_EPOCHS=8
 else
     DEFAULT_EPOCHS=1

@@ -10,8 +10,8 @@ The paper's contribution is test-time adaptation for negation-induced concept sh
 
 ## Approach Scope
 
-In-scope work may change the adaptation loss, candidate selection strategy, prompt decomposition, optimizer, parameter subset, or unlabeled batch construction. The approach should still operate on the same base vision-language model and target negation-conditioned matching.
+In-scope work may change the adaptation loss, candidate selection strategy, prompt decomposition, optimizer, parameter subset, or unlabeled batch construction. The approach should still operate on the same base vision-language model and target negation-conditioned matching or retrieval.
 
 ## Out of Bounds
 
-Training a new classifier directly on CIFAR-10 labels, switching to a larger or different foundation model, using external labeled negation data, or replacing the problem with a generic supervised image classifier is out of bounds. Those changes sidestep the paper's claim about lightweight test-time adaptation for negation.
+Training a new classifier directly on CIFAR labels, switching to a larger or different foundation model, using external labeled negation data, dropping normal-retrieval preservation, or replacing the problem with a generic supervised image classifier is out of bounds. Those changes sidestep the paper's claim about lightweight test-time adaptation for negation.

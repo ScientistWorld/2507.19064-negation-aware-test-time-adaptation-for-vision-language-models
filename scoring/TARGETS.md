@@ -1,10 +1,28 @@
 # Evaluation Targets
 
+## Primary: coco_retrieval_neg
+
+Tests whether a vision-language model retrieves the correct images and captions when candidate text contains explicit negation.
+- **Metric**: `rsum` (higher is better)
+- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+
+## Constraint: coco_retrieval_neg
+
+Tests whether negation adaptation preserves ordinary non-negated image-caption retrieval.
+- **Metric**: `normal_rsum` (higher is better)
+- **Run**: `bash scripts/evaluate.sh outputs/clip_baseline_coco_retrieval.json outputs/neat_coco_retrieval.json`
+
+## Constraint: coco_retrieval_neg
+
+Tests whether the method preserves the lightweight adaptation premise.
+- **Metric**: `trainable_param_percent` (lower is better)
+- **Run**: `bash scripts/evaluate.sh outputs/clip_baseline_coco_retrieval.json outputs/neat_coco_retrieval.json`
+
 ## Primary: cifar10_template_negation
 
 Tests whether a vision-language model correctly matches images to captions that contain explicit negated distractor classes.
 - **Metric**: `nc_top1_accuracy` (higher is better)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+- **Run**: `bash scripts/reproduce.sh 10000 4 cifar10`, then inspect `scoring/scores.json`
 
 ## Constraint: cifar10_template_negation
 

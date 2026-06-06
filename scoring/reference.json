@@ -2,7 +2,7 @@
   "experiments": {
     "cifar10_template_negation": {
       "description": "Template-based CIFAR-10 negation classification and reversed-negation rejection from Table VI.",
-      "weight": 0.5,
+      "weight": 0.25,
       "primary_metric": "nc_top1_accuracy",
       "metrics": {
         "nc_top1_accuracy": {
@@ -35,7 +35,7 @@
     },
     "cifar100_template_negation": {
       "description": "Template-based CIFAR-100 negation classification and reversed-negation rejection from Table VI.",
-      "weight": 0.5,
+      "weight": 0.25,
       "primary_metric": "nc_top1_accuracy",
       "metrics": {
         "nc_top1_accuracy": {
@@ -62,6 +62,75 @@
           "type": "proposed",
           "nc_top1_accuracy": 57.96,
           "rnc_target_error_rate": 0.44,
+          "trainable_param_percent": 0.0014
+        }
+      }
+    },
+    "coco_retrieval_neg": {
+      "description": "MS-COCO Retrieval-Neg text-image retrieval and normal-retrieval preservation from Table II.",
+      "weight": 0.5,
+      "primary_metric": "rsum",
+      "metrics": {
+        "i2t_r@1": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "i2t_r@5": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "i2t_r@10": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "t2i_r@1": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "t2i_r@5": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "t2i_r@10": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "rsum": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "normal_rsum": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "trainable_param_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "clip_baseline": {
+          "type": "baseline",
+          "i2t_r@1": 45.30,
+          "i2t_r@5": 69.78,
+          "i2t_r@10": 79.10,
+          "t2i_r@1": 24.96,
+          "t2i_r@5": 47.93,
+          "t2i_r@10": 59.40,
+          "rsum": 326.47,
+          "normal_rsum": 359.54,
+          "trainable_param_percent": 0.0
+        },
+        "clip_neat": {
+          "type": "proposed",
+          "i2t_r@1": 48.98,
+          "i2t_r@5": 74.60,
+          "i2t_r@10": 82.14,
+          "t2i_r@1": 30.00,
+          "t2i_r@5": 54.63,
+          "t2i_r@10": 65.66,
+          "rsum": 356.01,
+          "normal_rsum": 364.45,
           "trainable_param_percent": 0.0014
         }
       }

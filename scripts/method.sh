@@ -14,6 +14,20 @@ export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 LIMIT="${1:-1000}"
 DATASET="${3:-cifar10}"
 
+if [ "$DATASET" = "coco" ]; then
+    EPOCHS="${2:-1}"
+    LR="${4:-2e-4}"
+    python method/neat_coco.py \
+        --limit "$LIMIT" \
+        --epochs "$EPOCHS" \
+        --lr "$LR" \
+        --output "outputs/neat_coco_retrieval.json"
+    bash scripts/evaluate.sh \
+        "outputs/clip_baseline_coco_retrieval.json" \
+        "outputs/neat_coco_retrieval.json"
+    exit 0
+fi
+
 if [ "$DATASET" = "cifar100" ]; then
     DEFAULT_EPOCHS=8
     DEFAULT_LR=1e-4

@@ -15,10 +15,12 @@ cd /home/user
 export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 python data/cifar_negation.py --limit 4
-bash scripts/baseline.sh 5000 cifar100
-bash scripts/method.sh 5000 8 cifar100 1e-4
+bash scripts/baseline.sh 500 coco
+bash scripts/method.sh 500 1 coco 2e-4
 bash scripts/evaluate.sh \
     outputs/clip_baseline_cifar10.json \
     outputs/neat_cifar10.json \
     outputs/clip_baseline_cifar100.json \
-    outputs/neat_cifar100.json
+    outputs/neat_cifar100.json \
+    outputs/clip_baseline_coco_retrieval.json \
+    outputs/neat_coco_retrieval.json
