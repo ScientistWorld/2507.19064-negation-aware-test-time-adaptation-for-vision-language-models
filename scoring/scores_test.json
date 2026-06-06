@@ -23,37 +23,16 @@
       "results": {
         "clip_baseline": {
           "nc_top1_accuracy": 62.09255533199195,
-          "nc_macro_accuracy": 61.62998186144645,
+          "nc_macro_accuracy": 61.629981861446424,
           "nc_prediction_entropy": 97.50750789727728,
           "rnc_target_error_rate": 1.6096579476861168,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
           "nc_top1_accuracy": 65.31187122736418,
-          "nc_macro_accuracy": 64.96022850089608,
+          "nc_macro_accuracy": 64.9602285008961,
           "nc_prediction_entropy": 97.96357844622969,
           "rnc_target_error_rate": 0.28169014084507044,
-          "trainable_param_percent": 0.016922563927348446
-        },
-        "clip_neat_lr1e4_e4": {
-          "nc_top1_accuracy": 64.50704225352112,
-          "nc_macro_accuracy": 64.10218423938429,
-          "nc_prediction_entropy": 97.7570381346433,
-          "rnc_target_error_rate": 0.4024144869215292,
-          "trainable_param_percent": 0.016922563927348446
-        },
-        "clip_neat_lr1e4_e8": {
-          "nc_top1_accuracy": 65.31187122736418,
-          "nc_macro_accuracy": 64.96022850089608,
-          "nc_prediction_entropy": 97.96357844622969,
-          "rnc_target_error_rate": 0.28169014084507044,
-          "trainable_param_percent": 0.016922563927348446
-        },
-        "clip_neat_lr3e5_e4": {
-          "nc_top1_accuracy": 62.816901408450704,
-          "nc_macro_accuracy": 62.38745703525222,
-          "nc_prediction_entropy": 97.54267207789758,
-          "rnc_target_error_rate": 1.0462776659959758,
           "trainable_param_percent": 0.016922563927348446
         }
       }
@@ -68,7 +47,7 @@
           "t2i_r@10": 58.98110499880411,
           "i2t_r@10": 79.01907356948229,
           "rsum": 326.9129748356196,
-          "directional_recall_gap": 21.11853738773754,
+          "directional_recall_gap": 21.118537387737554,
           "normal_t2i_r@1": 30.361102312321826,
           "normal_i2t_r@1": 49.377759935768765,
           "normal_t2i_r@5": 55.273994298384544,
@@ -86,7 +65,7 @@
           "i2t_r@5": 73.608407940833,
           "t2i_r@10": 62.47309256158814,
           "i2t_r@10": 80.92643051771117,
-          "rsum": 345.01604088785496,
+          "rsum": 345.0160408878549,
           "directional_recall_gap": 20.897079403023312,
           "normal_t2i_r@1": 30.479885967690844,
           "normal_i2t_r@1": 49.658771577679644,
@@ -94,8 +73,8 @@
           "normal_i2t_r@5": 74.8695303091128,
           "normal_t2i_r@10": 66.83560342096928,
           "normal_i2t_r@10": 83.29987956643919,
-          "normal_rsum": 360.7344215545937,
-          "normal_directional_recall_gap": 18.307313783956523,
+          "normal_rsum": 360.73442155459367,
+          "normal_directional_recall_gap": 18.307313783956538,
           "trainable_param_percent": 0.016245661370254506
         }
       }

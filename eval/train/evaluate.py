@@ -17,6 +17,7 @@ from typing import Any
 
 SLICE = "train"
 SCORES_TRAIN = Path("scoring/scores_train.json")
+REFERENCE = Path("scoring/reference.json")
 
 
 def _stable_bucket(parts: list[Any], buckets: int = 2) -> int:
@@ -38,6 +39,41 @@ def _iter_default_artifacts() -> list[Path]:
     if not output_dir.exists():
         return []
     return sorted(output_dir.glob("*.json"))
+
+
+def _reference_methods() -> dict[str, set[str]]:
+    if not REFERENCE.exists():
+        return {}
+    reference = json.loads(REFERENCE.read_text())
+    wanted: dict[str, set[str]] = {}
+    for experiment, block in reference.get("experiments", {}).items():
+        wanted[str(experiment)] = set(block.get("results", {}).keys())
+    return wanted
+
+
+def _filter_to_reference_methods(artifact_paths: list[Path]) -> list[Path]:
+    wanted = _reference_methods()
+    if not wanted:
+        return artifact_paths
+
+    selected: list[Path] = []
+    covered: dict[str, set[str]] = {experiment: set() for experiment in wanted}
+    for artifact_path in artifact_paths:
+        artifact = json.loads(artifact_path.read_text())
+        experiment = str(artifact.get("experiment"))
+        method = _artifact_method(artifact)
+        if method in wanted.get(experiment, set()):
+            selected.append(artifact_path)
+            covered.setdefault(experiment, set()).add(method)
+
+    missing = {
+        experiment: sorted(methods - covered.get(experiment, set()))
+        for experiment, methods in wanted.items()
+        if methods - covered.get(experiment, set())
+    }
+    if missing:
+        raise SystemExit(f"Missing train artifacts for reference methods: {missing}")
+    return selected
 
 
 def _artifact_method(artifact: dict[str, Any]) -> str:
@@ -178,7 +214,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=SCORES_TRAIN)
     args = parser.parse_args()
 
-    artifacts = args.artifacts or _iter_default_artifacts()
+    artifacts = args.artifacts or _filter_to_reference_methods(_iter_default_artifacts())
     if not artifacts:
         raise SystemExit("No artifacts supplied and no JSON artifacts found under outputs/")
 

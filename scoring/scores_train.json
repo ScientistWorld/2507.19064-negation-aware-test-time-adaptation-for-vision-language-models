@@ -12,7 +12,7 @@
         },
         "clip_neat": {
           "nc_top1_accuracy": 86.86868686868686,
-          "nc_macro_accuracy": 86.81204658204814,
+          "nc_macro_accuracy": 86.81204658204813,
           "nc_prediction_entropy": 99.63141983133097,
           "rnc_target_error_rate": 2.323232323232323,
           "trainable_param_percent": 0.016922563927348446
@@ -23,37 +23,16 @@
       "results": {
         "clip_baseline": {
           "nc_top1_accuracy": 62.584493041749504,
-          "nc_macro_accuracy": 62.455416574554455,
+          "nc_macro_accuracy": 62.45541657455446,
           "nc_prediction_entropy": 97.26186825301804,
           "rnc_target_error_rate": 1.1928429423459244,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
           "nc_top1_accuracy": 64.37375745526839,
-          "nc_macro_accuracy": 64.2608882075564,
+          "nc_macro_accuracy": 64.26088820755642,
           "nc_prediction_entropy": 97.74072242217213,
           "rnc_target_error_rate": 0.2783300198807157,
-          "trainable_param_percent": 0.016922563927348446
-        },
-        "clip_neat_lr1e4_e4": {
-          "nc_top1_accuracy": 63.85685884691849,
-          "nc_macro_accuracy": 63.63721106318616,
-          "nc_prediction_entropy": 97.61670021185675,
-          "rnc_target_error_rate": 0.31809145129224653,
-          "trainable_param_percent": 0.016922563927348446
-        },
-        "clip_neat_lr1e4_e8": {
-          "nc_top1_accuracy": 64.37375745526839,
-          "nc_macro_accuracy": 64.2608882075564,
-          "nc_prediction_entropy": 97.74072242217213,
-          "rnc_target_error_rate": 0.2783300198807157,
-          "trainable_param_percent": 0.016922563927348446
-        },
-        "clip_neat_lr3e5_e4": {
-          "nc_top1_accuracy": 63.41948310139165,
-          "nc_macro_accuracy": 63.20251116273376,
-          "nc_prediction_entropy": 97.35418740098807,
-          "rnc_target_error_rate": 0.5168986083499006,
           "trainable_param_percent": 0.016922563927348446
         }
       }
@@ -68,7 +47,7 @@
           "t2i_r@10": 59.70651912436853,
           "i2t_r@10": 79.39119703825587,
           "rsum": 327.34705850357693,
-          "directional_recall_gap": 20.51546699270596,
+          "directional_recall_gap": 20.515466992705953,
           "normal_t2i_r@1": 30.54254803810754,
           "normal_i2t_r@1": 50.61777600637704,
           "normal_t2i_r@5": 54.351687388987564,
