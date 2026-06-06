@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 LIMIT="${1:-1000}"
 EPOCHS="${2:-1}"

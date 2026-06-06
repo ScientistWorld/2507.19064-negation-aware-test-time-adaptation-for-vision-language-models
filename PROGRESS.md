@@ -8,7 +8,7 @@ The baseline and method scripts write JSON artifacts under `outputs/`, and `scri
 
 ## Results
 
-No compute-node scores yet in this iteration. The next submitted job runs frozen CLIP and CLIP+NEAT on 1,000 CIFAR-10 test examples, then writes `scoring/scores.json`.
+No compute-node scores yet in this iteration. Job `7d987d60-54a` reached the CIFAR data-loader smoke check, then failed before running the baseline because direct script execution did not include `/home/user` on `PYTHONPATH`. The next submitted job runs frozen CLIP and CLIP+NEAT on 256 CIFAR-10 test examples, then writes `scoring/scores.json`.
 
 ## Remaining
 
@@ -17,6 +17,8 @@ Run the submitted smoke reproduction job. If the method executes and scores are 
 ## Issues
 
 The inherited workspace had only stubs in `method/` and `eval/`, so no previous milestone could be trusted. The full paper benchmarks on MS-COCO/MSR-VTT/medical data are not implemented yet.
+
+Job `7d987d60-54a` failed with `ModuleNotFoundError: No module named 'data'` from `baseline/clip_cifar.py`; the launch scripts now export the workspace root as `PYTHONPATH` and the main code directories have package markers.
 
 ## Deviations from Paper
 

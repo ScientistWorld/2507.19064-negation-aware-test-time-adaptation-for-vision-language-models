@@ -16,6 +16,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 LIMIT="${1:-1000}"
 python baseline/clip_cifar.py --limit "$LIMIT" --output outputs/clip_baseline_cifar10.json

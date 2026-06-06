@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Run frozen CLIP and NEAT on 1,000 CIFAR-10 template-negation examples to verify the method and evaluator end to end."
+notes: "Retry after fixing PYTHONPATH/package imports; run frozen CLIP and NEAT on 256 CIFAR-10 template-negation examples to verify the method and evaluator end to end."

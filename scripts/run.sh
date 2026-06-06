@@ -12,6 +12,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
 
 python data/cifar_negation.py --limit 4
-bash scripts/reproduce.sh 1000 1
+bash scripts/reproduce.sh 256 1
