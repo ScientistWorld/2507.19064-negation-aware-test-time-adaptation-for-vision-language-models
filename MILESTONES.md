@@ -25,4 +25,4 @@
 - `python validate.py --compare` passes with canonical CIFAR-10 and CIFAR-100 scores.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core claim is reproduced on two Table VI template-negation settings. Remaining paper results require implementing the retrieval-neg and medical-image benchmarks.
+- Completed at milestone `core_claim_plus`.
