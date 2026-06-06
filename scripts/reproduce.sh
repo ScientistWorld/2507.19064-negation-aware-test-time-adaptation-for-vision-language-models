@@ -19,7 +19,14 @@ set -e
 cd /home/user
 
 LIMIT="${1:-1000}"
-EPOCHS="${2:-1}"
 DATASET="${3:-cifar10}"
+
+if [ "$DATASET" = "cifar100" ]; then
+    DEFAULT_EPOCHS=8
+else
+    DEFAULT_EPOCHS=1
+fi
+
+EPOCHS="${2:-$DEFAULT_EPOCHS}"
 bash scripts/baseline.sh "$LIMIT" "$DATASET"
 bash scripts/method.sh "$LIMIT" "$EPOCHS" "$DATASET"

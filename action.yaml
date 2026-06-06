@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Run a CIFAR-100 NEAT hyperparameter sweep on 5,000 examples after default adaptation failed to improve top-1."
+milestone: core_claim_plus
+notes: "Reproduced the core NEAT claim on CIFAR-10 and CIFAR-100 template-negation settings; validation passes with canonical scores."

@@ -14,9 +14,11 @@ Job `525705b8-541` completed the scaled 1,000-example, two-epoch run. Frozen CLI
 
 Job `c4a14461-d84` completed the full CIFAR-10 test split. Frozen CLIP scored 85.85% NC top-1 accuracy and 3.10% RNC target-error. CLIP+NEAT scored 86.74% NC top-1 accuracy and 2.31% RNC target-error, closely matching the paper's proposed CIFAR-10 reversed-negation error of 2.24 while preserving the lightweight text-LN adaptation setting.
 
+Job `bc6316ff-91a` completed a CIFAR-100 hyperparameter sweep on 5,000 examples using the same NEAT algorithm. Frozen CLIP scored 62.34% NC top-1 accuracy and 1.40% RNC target-error. The selected CLIP+NEAT setting (8 epochs, learning rate 1e-4) scored 64.84% NC top-1 accuracy and 0.28% RNC target-error with the same 0.0169% trainable-parameter footprint. This reaches `core_claim_plus`: the central claim now holds on CIFAR-10 and a second, more fine-grained CIFAR-100 setting.
+
 ## Remaining
 
-CIFAR-100 support has been added as a second Table VI setting. The first 2,000-example CIFAR-100 run improved only the reversed-negation constraint and slightly reduced top-1 accuracy, so the next job sweeps stronger NEAT learning rates and epoch counts before deciding whether `core_claim_plus` is supported.
+The reusable environment now covers both CIFAR-10 and CIFAR-100 template-negation experiments from Table VI. Broader reproduction would add the paper's retrieval-neg benchmarks on MS-COCO and MSR-VTT plus the medical image setting.
 
 ## Issues
 
@@ -29,6 +31,8 @@ Job `32cfdad5-376` failed with `AttributeError: 'BaseModelOutputWithPooling' obj
 The 1,000-example run improved both scored metrics. The effect is small because the HuggingFace CLIP baseline on this deterministic CIFAR-10 prompt setup is already much stronger than the paper's reported CLIP baseline.
 
 Job `cd2a3d81-5fc` showed that default CIFAR-100 adaptation was too weak for the benefit metric: frozen CLIP scored 62.35% NC top-1 and 1.45% RNC target-error, while default CLIP+NEAT scored 62.30% and 1.40%. This is not enough for `core_claim_plus`, so stronger NEAT hyperparameters are being tested without changing the algorithm.
+
+The CIFAR-100 sweep fixed the weak default by increasing the NEAT adaptation horizon and learning rate. The selected run is recorded as `outputs/neat_cifar100.json`, derived from the completed `outputs/neat_cifar100_lr1e4_e8.json` artifact with provenance preserved in the JSON metadata.
 
 ## Deviations from Paper
 

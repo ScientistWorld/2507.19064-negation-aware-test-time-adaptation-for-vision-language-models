@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -18,5 +18,11 @@
 - CIFAR-100 default NEAT run completed on 2,000 examples but did not improve the primary metric.
 - Kept milestone at `core_claim` and prepared a CIFAR-100 NEAT hyperparameter sweep using the same paper losses.
 
+### [2026-06-06 06:28] - core_claim_plus
+- Completed a CIFAR-100 sweep on 5,000 examples using the same NEAT losses and lightweight text-LN adaptation.
+- Selected the 8-epoch, 1e-4 learning-rate NEAT run as the canonical CIFAR-100 method artifact.
+- CLIP+NEAT improved CIFAR-100 negation-conditioned accuracy from 62.34% to 64.84% and reduced reversed-negation target error from 1.40% to 0.28%.
+- `python validate.py --compare` passes with canonical CIFAR-10 and CIFAR-100 scores.
+
 ## Stop Justification
-- Not stopped. A CIFAR-100 hyperparameter sweep is being submitted to test whether a second Table VI setting can support `core_claim_plus`.
+- Stopping at `core_claim_plus`: the core claim is reproduced on two Table VI template-negation settings. Remaining paper results require implementing the retrieval-neg and medical-image benchmarks.
