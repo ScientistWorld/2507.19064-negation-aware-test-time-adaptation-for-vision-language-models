@@ -67,15 +67,15 @@ The COCO retrieval metric is Recall@K for image-to-text and text-to-image retrie
 
 The main constraint metric is reversed negation target error rate: for each image, reversed captions swap the true class and distractor; the error counts how often the model still predicts the true class under this semantically wrong caption family. Lower is better.
 
-A resource constraint is the percent of model parameters updated during adaptation. Lower is better because the benchmark targets lightweight test-time adaptation rather than full post-training.
+A resource constraint is the percent of model parameters updated by a submitted system. Lower is better because the benchmark rewards methods that improve negation handling without relying on large-scale model modification.
 
 For COCO, ordinary non-negated retrieval is also measured as a preservation constraint. A method should improve negated retrieval without destroying normal image-caption matching.
 
 ## Baselines and Targets
 
-The paper reports CIFAR-10 and CIFAR-100 template-transfer results for CLIP and CLIP+NEAT in Table VI. On CIFAR-10, CLIP reports 64.44 top-1 accuracy and CLIP+NEAT reports 87.22; reversed negation target error drops from 22.83 to 2.24. On CIFAR-100, CLIP reports 49.30 top-1 accuracy and CLIP+NEAT reports 57.96; reversed negation target error drops from 8.29 to 0.44.
+The paper reports CIFAR-10 and CIFAR-100 template-transfer results for a frozen CLIP baseline and the paper's submitted system in Table VI. On CIFAR-10, the baseline reports 64.44 top-1 accuracy and the submitted system reports 87.22; reversed negation target error drops from 22.83 to 2.24. On CIFAR-100, the baseline reports 49.30 top-1 accuracy and the submitted system reports 57.96; reversed negation target error drops from 8.29 to 0.44.
 
-The paper reports MS-COCO Retrieval-Neg results in Table II. CLIP reaches 326.47 retrieval `rsum` on negated captions, while CLIP+NEAT reaches 356.01. On normal retrieval, the corresponding `rsum` values are 359.54 and 364.45.
+The paper reports MS-COCO Retrieval-Neg results in Table II. The frozen CLIP baseline reaches 326.47 retrieval `rsum` on negated captions, while the submitted system reaches 356.01. On normal retrieval, the corresponding `rsum` values are 359.54 and 364.45.
 
 ## Evaluation Protocol
 
@@ -301,6 +301,39 @@ Run `scripts/reproduce.sh` after `scripts/download.sh`. The default scaled bench
 - Frozen CLIP matched the paper's COCO baseline closely (`rsum` 327.14 reproduced vs. 326.47 reported; `normal_rsum` 359.57 vs. 359.54).
 - CLIP+NEAT improved full COCO negated retrieval from 327.14 to 344.38 `rsum` and preserved normal retrieval (`normal_rsum` 359.57 to 361.52) while adapting 0.0162% of parameters.
 - `python validate.py --compare` passes on the final CIFAR-10, CIFAR-100, and COCO scores.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 11 total (9 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 06:42] - core_claim_plus
+- Completed CIFAR-10 and CIFAR-100 template-negation runs with the paper's NEAT computation.
+- Added a COCO Retrieval-Neg implementation and prepared a GPU smoke job; COCO scores are not claimed until the job finishes.
+
+### [2026-06-06 06:50] - core_claim_plus
+- Audited the continuation workspace after the milestone reset and restored `core_claim_plus` based on completed CIFAR-10 and CIFAR-100 output-backed scores.
+- Fixed standalone evaluation defaults so `scripts/evaluate.sh` scores all canonical artifacts already present under `outputs/`.
+
+### [2026-06-06 06:59] - secondary_claims
+- Job `87efcb0d-8ee` completed a 500-image COCO Retrieval-Neg smoke run.
+- CLIP+NEAT improved COCO negated retrieval `rsum` from 481.79 to 483.31 and preserved normal retrieval (`normal_rsum` 502.66 to 502.78).
+- Fixed COCO image-to-text target mapping for variable caption counts before scaling to the full 5,000-image CSV.
+
+### [2026-06-06 07:29] - secondary_claims
+- Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run.
+- Frozen CLIP matched the paper's COCO baseline closely (`rsum` 327.14 reproduced vs. 326.47 reported; `normal_rsum` 359.57 vs. 359.54).
+- CLIP+NEAT improved full COCO negated retrieval from 327.14 to 344.38 `rsum` and preserved normal retrieval (`normal_rsum` 359.57 to 361.52) while adapting 0.0162% of parameters.
+- `python validate.py --compare` passes on the final CIFAR-10, CIFAR-100, and COCO scores.
+
+### [2026-06-06 08:03] - secondary_claims
+- Completed scorer packaging: `scoring/scores.json`, `scores_train.json`, and `scores_test.json` now include the declared macro-accuracy, prediction-entropy, and directional-recall-gap metrics in addition to the primary and constraint metrics.
+- Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks pass from saved artifacts.
 
 </details>
 
