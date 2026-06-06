@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run corrected COCO Retrieval-Neg baseline and NEAT adaptation on the full 5,000-image validation CSV, then rescore CIFAR plus COCO artifacts."
+notes: "Reproduced CIFAR-10/CIFAR-100 template negation and full MS-COCO Retrieval-Neg with NEAT improving negated retrieval while preserving normal retrieval; remaining paper tables are outside this completed scope."

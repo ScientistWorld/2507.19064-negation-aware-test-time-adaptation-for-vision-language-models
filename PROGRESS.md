@@ -8,6 +8,8 @@ The baseline and method scripts write JSON artifacts under `outputs/`, and `scri
 
 Added a COCO Retrieval-Neg track using the paper's released negated-caption CSVs and COCO val2017 images. It writes retrieval artifacts for both negated and normal COCO retrieval so the evaluator can measure the benefit and preservation constraints from method outputs.
 
+The final evaluator covers CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg from saved artifacts. `eval/` remains independent from `method/`, and `python validate.py --compare` passes on the final score set.
+
 ## Results
 
 Job `d44d8e9c-851` completed the full pipeline on 256 CIFAR-10 template-negation examples. Frozen CLIP scored 86.33% NC top-1 accuracy and 3.91% RNC target-error. CLIP+NEAT scored 86.72% NC top-1 accuracy and 3.52% RNC target-error while updating 25,600 of 151,277,313 parameters (0.0169%). This established `method_runs`.
@@ -18,15 +20,15 @@ Job `c4a14461-d84` completed the full CIFAR-10 test split. Frozen CLIP scored 85
 
 Job `bc6316ff-91a` completed a CIFAR-100 hyperparameter sweep on 5,000 examples using the same NEAT algorithm. Frozen CLIP scored 62.34% NC top-1 accuracy and 1.40% RNC target-error. The selected CLIP+NEAT setting (8 epochs, learning rate 1e-4) scored 64.84% NC top-1 accuracy and 0.28% RNC target-error with the same 0.0169% trainable-parameter footprint. This reaches `core_claim_plus`: the central claim now holds on CIFAR-10 and a second, more fine-grained CIFAR-100 setting.
 
-The COCO Retrieval-Neg implementation is ready for a GPU smoke test on a 500-image subset. No COCO score is claimed until that submitted job completes.
-
 Continuation audit on 2026-06-06 confirmed that the CIFAR-10 and CIFAR-100 scores in `scoring/scores.json` are recomputed from saved artifacts by `scripts/evaluate.sh`, not copied from the paper. This restores `core_claim_plus` after the reset. The no-argument evaluator now reads all canonical artifacts instead of only CIFAR-10 outputs.
 
 Job `87efcb0d-8ee` completed the 500-image COCO Retrieval-Neg smoke run. Frozen CLIP scored 481.79 negated retrieval `rsum` and 502.66 normal retrieval `normal_rsum`; CLIP+NEAT scored 483.31 and 502.78 while updating 0.0162% of parameters. This reproduces the paper's COCO retrieval direction at subset scale and reaches `secondary_claims`.
 
+Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run. Frozen CLIP scored 327.14 negated retrieval `rsum`, closely matching the paper's 326.47 baseline, and 359.57 normal retrieval `normal_rsum`, closely matching the paper's 359.54. CLIP+NEAT scored 344.38 negated retrieval `rsum` and 361.52 normal retrieval `normal_rsum`, improving both the benefit metric and the normal-retrieval preservation constraint while adapting 0.0162% of parameters. The reproduced NEAT gain is smaller than the paper's reported 356.01 `rsum`, but the direction and constraint behavior are reproduced at the full COCO scale.
+
 ## Remaining
 
-The reusable environment now covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and a subset-scale MS-COCO Retrieval-Neg benchmark from Table II. The next job scales COCO to the full 5,000-image validation CSV; broader reproduction would add MSR-VTT retrieval-neg and the medical image setting.
+The reusable environment now covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and the full 5,000-image MS-COCO Retrieval-Neg benchmark from Table II. Broader reproduction would add MSR-VTT Retrieval-Neg, MCQ-Neg, VOC2007, BLIP backbone experiments, CheXpert medical experiments, online TTA comparisons, and ablations.
 
 ## Issues
 
@@ -44,12 +46,12 @@ The CIFAR-100 sweep fixed the weak default by increasing the NEAT adaptation hor
 
 The reported trainable-parameter footprint in this reproduction is higher than the paper's 0.0014% because the HuggingFace CLIP module naming exposes all text-transformer LayerNorm weights in a straightforward way. The code still follows the paper's lightweight text-normalization adaptation constraint, and the scorer records the exact trainable fraction for every artifact.
 
-The COCO target is now listed in `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/scores.json` from the completed smoke run.
+The COCO target is listed in `scoring/reference.json`, `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, and `scoring/scores.json` from the completed full run.
 
-The first COCO smoke artifacts assumed a fixed five captions per image when constructing image-to-text targets. The released CSV has 13 rows with more than five captions, so `data/clip_retrieval.py` now builds exact target lists from `text_to_image`; the full COCO job will regenerate corrected artifacts.
+The first COCO smoke artifacts assumed a fixed five captions per image when constructing image-to-text targets. The released CSV has 13 rows with more than five captions, so `data/clip_retrieval.py` now builds exact target lists from `text_to_image`; job `91779725-3e4` regenerated corrected full COCO artifacts with that mapping.
 
 ## Deviations from Paper
 
-The first completed jobs used the paper's CIFAR-10 and CIFAR-100 template negation transfer settings from Table VI because CIFAR is available locally and supports fast core-claim tests. The next submitted job adds the paper's MS-COCO Retrieval-Neg setting from Table II on a 500-image subset before scaling to the full validation set.
+The first completed jobs used the paper's CIFAR-10 and CIFAR-100 template negation transfer settings from Table VI because CIFAR is available locally and supports fast core-claim tests. The reproduction now also includes the paper's MS-COCO Retrieval-Neg setting from Table II at the full 5,000-image validation scale.
 
 The paper uses OpenAI CLIP ViT-B/32; this environment loads the equivalent HuggingFace `openai/clip-vit-base-patch32` checkpoint for portable offline execution.

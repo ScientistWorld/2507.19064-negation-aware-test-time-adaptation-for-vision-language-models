@@ -16,3 +16,9 @@
 - Job `87efcb0d-8ee` completed a 500-image COCO Retrieval-Neg smoke run.
 - CLIP+NEAT improved COCO negated retrieval `rsum` from 481.79 to 483.31 and preserved normal retrieval (`normal_rsum` 502.66 to 502.78).
 - Fixed COCO image-to-text target mapping for variable caption counts before scaling to the full 5,000-image CSV.
+
+### [2026-06-06 07:29] - secondary_claims
+- Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run.
+- Frozen CLIP matched the paper's COCO baseline closely (`rsum` 327.14 reproduced vs. 326.47 reported; `normal_rsum` 359.57 vs. 359.54).
+- CLIP+NEAT improved full COCO negated retrieval from 327.14 to 344.38 `rsum` and preserved normal retrieval (`normal_rsum` 359.57 to 361.52) while adapting 0.0162% of parameters.
+- `python validate.py --compare` passes on the final CIFAR-10, CIFAR-100, and COCO scores.
