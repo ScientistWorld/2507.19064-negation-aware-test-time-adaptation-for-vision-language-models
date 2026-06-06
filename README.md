@@ -7,13 +7,14 @@
 
 ## Short Summary
 
-The paper studies negation understanding in vision-language models, where models often fail to distinguish "a dog not on grass" from captions that affirm grass or negate dog. It argues that the failure comes from dual concept shifts between affirmative, negation-conditioned, and reversed negation-conditioned text distributions. NEAT addresses this with lightweight test-time adaptation using negation-separated candidate selection, reversed-caption contrastive supervision, and text-space debiasing. The reproduced environment implements these steps on a scaled CIFAR-10 template benchmark.
+The paper studies negation understanding in vision-language models, where models often fail to distinguish "a dog not on grass" from captions that affirm grass or negate dog. It argues that the failure comes from dual concept shifts between affirmative, negation-conditioned, and reversed negation-conditioned text distributions. NEAT addresses this with lightweight test-time adaptation using negation-separated candidate selection, reversed-caption contrastive supervision, and text-space debiasing. The reproduced environment implements these steps on the paper's COCO Retrieval-Neg release and scaled CIFAR template benchmarks.
 
 ## Key Results
 
 - Table VI reports CIFAR-10 negation-conditioned top-1 accuracy improving from 64.44 for CLIP to 87.22 for CLIP+NEAT.
 - Table VI reports CIFAR-10 reversed negation target error decreasing from 22.83 for CLIP to 2.24 for CLIP+NEAT.
 - Table VI reports CIFAR-100 negation-conditioned top-1 accuracy improving from 49.30 for CLIP to 57.96 for CLIP+NEAT, with reversed negation target error decreasing from 8.29 to 0.44.
+- Table II reports MS-COCO Retrieval-Neg aggregate retrieval `rsum` improving from 326.47 for CLIP to 356.01 for CLIP+NEAT while preserving normal retrieval.
 - The method updates only normalization-layer parameters in the textual encoder.
 
 ---
@@ -44,7 +45,7 @@ The paper introduces Negation-Aware Test-Time Adaptation (NEAT), a lightweight a
 
 NEAT updates only normalization-layer parameters in the text encoder during inference. It decomposes each negated caption into an affirmative positive component and an affirmative negative component, uses those components to refine visual candidate selection, trains on reversed negation captions as hard negative semantics, and directly reduces the text embedding gap between negation-conditioned captions and their affirmative counterparts while separating reversed captions.
 
-The reproduced implementation follows the paper's three losses: negation-separated entropy refinement, semantic reversion learning, and textual dual-concept debiasing. It uses a HuggingFace CLIP ViT-B/32 checkpoint and a scaled CIFAR-10 template negation task.
+The reproduced implementation follows the paper's three losses: negation-separated entropy refinement, semantic reversion learning, and textual dual-concept debiasing. It uses a HuggingFace CLIP ViT-B/32 checkpoint, the paper's COCO Retrieval-Neg CSV release, and scaled CIFAR template-negation transfer tasks.
 
 ## Main Claims
 
@@ -60,19 +61,25 @@ Secondary claim: reducing false consistency with reversed negation captions is i
 
 ## Metrics
 
-The main metric is negation-conditioned top-1 accuracy: for each CIFAR image, candidate captions of the form "a photo of a [class] but not of a [distractor]" are scored and the predicted class is the highest-scoring caption. Higher is better.
+The CIFAR transfer metric is negation-conditioned top-1 accuracy: for each CIFAR image, candidate captions of the form "a photo of a [class] but not of a [distractor]" are scored and the predicted class is the highest-scoring caption. Higher is better.
+
+The COCO retrieval metric is Recall@K for image-to-text and text-to-image retrieval on negated captions. The aggregate `rsum` is the sum of R@1, R@5, and R@10 in both retrieval directions. Higher is better.
 
 The main constraint metric is reversed negation target error rate: for each image, reversed captions swap the true class and distractor; the error counts how often the model still predicts the true class under this semantically wrong caption family. Lower is better.
 
 A resource constraint is the percent of model parameters updated during adaptation. Lower is better because the benchmark targets lightweight test-time adaptation rather than full post-training.
 
+For COCO, ordinary non-negated retrieval is also measured as a preservation constraint. A method should improve negated retrieval without destroying normal image-caption matching.
+
 ## Baselines and Targets
 
 The paper reports CIFAR-10 and CIFAR-100 template-transfer results for CLIP and CLIP+NEAT in Table VI. On CIFAR-10, CLIP reports 64.44 top-1 accuracy and CLIP+NEAT reports 87.22; reversed negation target error drops from 22.83 to 2.24. On CIFAR-100, CLIP reports 49.30 top-1 accuracy and CLIP+NEAT reports 57.96; reversed negation target error drops from 8.29 to 0.44.
 
+The paper reports MS-COCO Retrieval-Neg results in Table II. CLIP reaches 326.47 retrieval `rsum` on negated captions, while CLIP+NEAT reaches 356.01. On normal retrieval, the corresponding `rsum` values are 359.54 and 364.45.
+
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` after `scripts/download.sh`. The default scaled benchmark evaluates CIFAR-10 with a fixed random seed for distractor class selection; pass `cifar100` as the third argument for the CIFAR-100 setting. `scripts/evaluate.sh` reads output artifacts from `outputs/` and writes `scoring/scores.json`; it does not import or execute the method implementation.
+Run `scripts/reproduce.sh` after `scripts/download.sh`. The default scaled benchmark evaluates the COCO retrieval-neg track; pass `cifar10` or `cifar100` as the third argument for the CIFAR template settings. `scripts/evaluate.sh` reads output artifacts from `outputs/` and writes `scoring/scores.json`; it does not import or execute the method implementation.
 
 ---
 
@@ -152,12 +159,38 @@ Run `scripts/reproduce.sh` after `scripts/download.sh`. The default scaled bench
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 22m | **GPU**: 0.4h
+- **Jobs**: 9 total (7 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 06:42] - core_claim_plus
+- Completed CIFAR-10 and CIFAR-100 template-negation runs with the paper's NEAT computation.
+- Added a COCO Retrieval-Neg implementation and prepared a GPU smoke job; COCO scores are not claimed until the job finishes.
+
+### [2026-06-06 06:50] - core_claim_plus
+- Audited the continuation workspace after the milestone reset and restored `core_claim_plus` based on completed CIFAR-10 and CIFAR-100 output-backed scores.
+- Fixed standalone evaluation defaults so `scripts/evaluate.sh` scores all canonical artifacts already present under `outputs/`.
+
+### [2026-06-06 06:59] - secondary_claims
+- Job `87efcb0d-8ee` completed a 500-image COCO Retrieval-Neg smoke run.
+- CLIP+NEAT improved COCO negated retrieval `rsum` from 481.79 to 483.31 and preserved normal retrieval (`normal_rsum` 502.66 to 502.78).
+- Fixed COCO image-to-text target mapping for variable caption counts before scaling to the full 5,000-image CSV.
+
+### [2026-06-06 07:29] - secondary_claims
+- Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run.
+- Frozen CLIP matched the paper's COCO baseline closely (`rsum` 327.14 reproduced vs. 326.47 reported; `normal_rsum` 359.57 vs. 359.54).
+- CLIP+NEAT improved full COCO negated retrieval from 327.14 to 344.38 `rsum` and preserved normal retrieval (`normal_rsum` 359.57 to 361.52) while adapting 0.0162% of parameters.
+- `python validate.py --compare` passes on the final CIFAR-10, CIFAR-100, and COCO scores.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: secondary_claims**
