@@ -15,11 +15,6 @@
           "coefficient": 0.35,
           "description": "Mean per-class recall, catching methods that overfit frequent or easy classes."
         },
-        "nc_prediction_coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Percentage of CIFAR classes predicted at least once, penalizing collapsed prediction shortcuts."
-        },
         "rnc_target_error_rate": {
           "higher_is_better": false,
           "coefficient": -0.7,
@@ -29,6 +24,11 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
+        },
+        "nc_prediction_entropy": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Normalized entropy of predicted CIFAR classes, penalizing collapsed or highly skewed prediction shortcuts."
         }
       },
       "results": {
@@ -61,11 +61,6 @@
           "coefficient": 0.35,
           "description": "Mean per-class recall, catching methods that overfit frequent or easy classes."
         },
-        "nc_prediction_coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Percentage of CIFAR classes predicted at least once, penalizing collapsed prediction shortcuts."
-        },
         "rnc_target_error_rate": {
           "higher_is_better": false,
           "coefficient": -0.7,
@@ -75,6 +70,11 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
+        },
+        "nc_prediction_entropy": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Normalized entropy of predicted CIFAR classes, penalizing collapsed or highly skewed prediction shortcuts."
         }
       },
       "results": {

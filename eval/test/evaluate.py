@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -104,7 +105,7 @@ def _score_cifar_artifact(artifact: dict[str, Any], slice_name: str) -> dict[str
     return {
         "nc_top1_accuracy": 100.0 * nc_correct / n,
         "nc_macro_accuracy": _macro_accuracy(records, class_count),
-        "nc_prediction_coverage": _prediction_coverage(records, class_count),
+        "nc_prediction_entropy": _prediction_entropy(records, class_count),
         "rnc_target_error_rate": 100.0 * rnc_target_errors / n,
         "trainable_param_percent": 100.0 * trainable / total,
     }
@@ -133,9 +134,17 @@ def _macro_accuracy(records: list[dict[str, Any]], class_count: int) -> float:
     return 100.0 * sum(recalls) / len(recalls)
 
 
-def _prediction_coverage(records: list[dict[str, Any]], class_count: int) -> float:
-    predicted = {int(row["nc_pred"]) for row in records}
-    return 100.0 * len(predicted) / class_count
+def _prediction_entropy(records: list[dict[str, Any]], class_count: int) -> float:
+    counts: dict[int, int] = {}
+    for row in records:
+        prediction = int(row["nc_pred"])
+        counts[prediction] = counts.get(prediction, 0) + 1
+    entropy = 0.0
+    total = len(records)
+    for count in counts.values():
+        probability = count / total
+        entropy -= probability * math.log(probability)
+    return 100.0 * entropy / math.log(class_count)
 
 
 def _query_indices(count: int, prefix: str, slice_name: str) -> list[int]:

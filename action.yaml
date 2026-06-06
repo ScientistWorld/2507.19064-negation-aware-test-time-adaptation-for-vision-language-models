@@ -2,4 +2,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against all existing outputs artifacts; populate scores_train/test."
+notes: "Rerun train/test scoring after replacing saturated CIFAR prediction coverage with entropy."
