@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Vision-language models often treat negated language as a bag of words, so they may match an image to a caption that says an object is absent even when that object is present. The task is to make a pretrained image-text model correctly associate images with captions that include explicit negative conditions, and to reject captions that reverse the present and absent concepts.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Negation is needed in retrieval, search, and decision support settings where users care about what is not in an image or video. A model that ignores negation can return unsafe or misleading results for queries such as images without a condition, object, or activity.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system improves accuracy on negation-conditioned image-text matching while keeping ordinary visual-language matching usable and avoiding large model or data increases. It should also assign low confidence to reversed negation statements that affirm absent concepts and negate present ones.

@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented the paper's NEAT losses for a scaled CIFAR-10 template negation benchmark: negation-separated entropy refinement, semantic reversion learning, and textual dual-concept debiasing while updating only CLIP text LayerNorm parameters.
+
+The baseline and method scripts write JSON artifacts under `outputs/`, and `scripts/evaluate.sh` computes scores from those artifacts without importing `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute-node scores yet in this iteration. The next submitted job runs frozen CLIP and CLIP+NEAT on 1,000 CIFAR-10 test examples, then writes `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the submitted smoke reproduction job. If the method executes and scores are plausible, update the milestone to `method_runs` or `core_claim` depending on whether NEAT improves the negation metrics over frozen CLIP.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The inherited workspace had only stubs in `method/` and `eval/`, so no previous milestone could be trusted. The full paper benchmarks on MS-COCO/MSR-VTT/medical data are not implemented yet.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
+The paper's main tables adapt on MS-COCO/MSR-VTT retrieval-neg data and evaluate multiple datasets. This reproduction starts with the paper's CIFAR-10 template negation transfer setting from Table VI because CIFAR-10 is available locally and supports a fast core-claim test.
 
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The paper uses OpenAI CLIP ViT-B/32; this environment loads the equivalent HuggingFace `openai/clip-vit-base-patch32` checkpoint for portable offline execution.

@@ -16,4 +16,11 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+    torch \
+    torchvision \
+    transformers \
+    accelerate \
+    safetensors \
+    pillow \
+    numpy

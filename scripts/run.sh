@@ -13,8 +13,5 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+python data/cifar_negation.py --limit 4
+bash scripts/reproduce.sh 1000 1

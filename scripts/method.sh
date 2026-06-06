@@ -10,5 +10,10 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+LIMIT="${1:-1000}"
+EPOCHS="${2:-1}"
+python method/neat_cifar.py \
+    --limit "$LIMIT" \
+    --epochs "$EPOCHS" \
+    --output outputs/neat_cifar10.json
+bash scripts/evaluate.sh outputs/clip_baseline_cifar10.json outputs/neat_cifar10.json

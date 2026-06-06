@@ -18,7 +18,7 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+LIMIT="${1:-1000}"
+EPOCHS="${2:-1}"
+bash scripts/baseline.sh "$LIMIT"
+bash scripts/method.sh "$LIMIT" "$EPOCHS"

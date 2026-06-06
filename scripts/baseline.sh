@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+LIMIT="${1:-1000}"
+python baseline/clip_cifar.py --limit "$LIMIT" --output outputs/clip_baseline_cifar10.json
+bash scripts/evaluate.sh outputs/clip_baseline_cifar10.json
