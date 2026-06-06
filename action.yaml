@@ -2,5 +2,5 @@
 action: done
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Replaced the CLIP model fetch with direct public Hugging Face wget commands and verified download paths and URLs."
+milestone: secondary_claims
+notes: "Packaged and validated the NEAT reproduction. CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg scores are regenerated from artifacts, include benefit and constraint metrics, and pass python validate.py --compare."

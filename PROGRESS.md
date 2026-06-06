@@ -10,6 +10,8 @@ Added a COCO Retrieval-Neg track using the paper's released negated-caption CSVs
 
 The final evaluator covers CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg from saved artifacts. `eval/` remains independent from `method/`, and `python validate.py --compare` passes on the final score set.
 
+The canonical, train-slice, and held-out test-slice evaluators now emit every declared metric for the covered experiments, including macro accuracy and prediction entropy for CIFAR and directional recall gaps for COCO retrieval.
+
 ## Results
 
 Job `d44d8e9c-851` completed the full pipeline on 256 CIFAR-10 template-negation examples. Frozen CLIP scored 86.33% NC top-1 accuracy and 3.91% RNC target-error. CLIP+NEAT scored 86.72% NC top-1 accuracy and 3.52% RNC target-error while updating 25,600 of 151,277,313 parameters (0.0169%). This established `method_runs`.
@@ -25,6 +27,8 @@ Continuation audit on 2026-06-06 confirmed that the CIFAR-10 and CIFAR-100 score
 Job `87efcb0d-8ee` completed the 500-image COCO Retrieval-Neg smoke run. Frozen CLIP scored 481.79 negated retrieval `rsum` and 502.66 normal retrieval `normal_rsum`; CLIP+NEAT scored 483.31 and 502.78 while updating 0.0162% of parameters. This reproduces the paper's COCO retrieval direction at subset scale and reaches `secondary_claims`.
 
 Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run. Frozen CLIP scored 327.14 negated retrieval `rsum`, closely matching the paper's 326.47 baseline, and 359.57 normal retrieval `normal_rsum`, closely matching the paper's 359.54. CLIP+NEAT scored 344.38 negated retrieval `rsum` and 361.52 normal retrieval `normal_rsum`, improving both the benefit metric and the normal-retrieval preservation constraint while adapting 0.0162% of parameters. The reproduced NEAT gain is smaller than the paper's reported 356.01 `rsum`, but the direction and constraint behavior are reproduced at the full COCO scale.
+
+The final packaging pass regenerated all score files from saved artifacts. `scoring/scores.json` reports three experiments and six method entries: CIFAR-10, CIFAR-100, and COCO Retrieval-Neg for frozen CLIP and CLIP+NEAT. `python validate.py --compare` passes after regeneration.
 
 ## Remaining
 
@@ -49,6 +53,8 @@ The reported trainable-parameter footprint in this reproduction is higher than t
 The COCO target is listed in `scoring/reference.json`, `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, and `scoring/scores.json` from the completed full run.
 
 The first COCO smoke artifacts assumed a fixed five captions per image when constructing image-to-text targets. The released CSV has 13 rows with more than five captions, so `data/clip_retrieval.py` now builds exact target lists from `text_to_image`; job `91779725-3e4` regenerated corrected full COCO artifacts with that mapping.
+
+The validator status line reports an incorrect aggregate count for `scores.json`, but the detailed comparison and direct JSON inspection show three experiments and six method entries. The structural and comparison checks all pass.
 
 ## Deviations from Paper
 

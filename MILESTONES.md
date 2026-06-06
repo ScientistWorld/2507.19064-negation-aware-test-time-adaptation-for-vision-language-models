@@ -22,3 +22,7 @@
 - Frozen CLIP matched the paper's COCO baseline closely (`rsum` 327.14 reproduced vs. 326.47 reported; `normal_rsum` 359.57 vs. 359.54).
 - CLIP+NEAT improved full COCO negated retrieval from 327.14 to 344.38 `rsum` and preserved normal retrieval (`normal_rsum` 359.57 to 361.52) while adapting 0.0162% of parameters.
 - `python validate.py --compare` passes on the final CIFAR-10, CIFAR-100, and COCO scores.
+
+### [2026-06-06 08:03] - secondary_claims
+- Completed scorer packaging: `scoring/scores.json`, `scores_train.json`, and `scores_test.json` now include the declared macro-accuracy, prediction-entropy, and directional-recall-gap metrics in addition to the primary and constraint metrics.
+- Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks pass from saved artifacts.

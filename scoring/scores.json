@@ -4,11 +4,15 @@
       "results": {
         "clip_baseline": {
           "nc_top1_accuracy": 85.85,
+          "nc_macro_accuracy": 85.85000000000001,
+          "nc_prediction_entropy": 99.64455068135308,
           "rnc_target_error_rate": 3.1,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
           "nc_top1_accuracy": 86.74,
+          "nc_macro_accuracy": 86.74,
+          "nc_prediction_entropy": 99.6736530022807,
           "rnc_target_error_rate": 2.31,
           "trainable_param_percent": 0.016922563927348446
         }
@@ -18,11 +22,15 @@
       "results": {
         "clip_baseline": {
           "nc_top1_accuracy": 62.34,
+          "nc_macro_accuracy": 62.00873170521115,
+          "nc_prediction_entropy": 97.6098684633704,
           "rnc_target_error_rate": 1.4,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
           "nc_top1_accuracy": 64.84,
+          "nc_macro_accuracy": 64.53853356353714,
+          "nc_prediction_entropy": 98.08849165239653,
           "rnc_target_error_rate": 0.28,
           "trainable_param_percent": 0.016922563927348446
         }
@@ -38,6 +46,7 @@
           "t2i_r@10": 59.34276804989206,
           "i2t_r@10": 79.2,
           "rsum": 327.1378907811626,
+          "directional_recall_gap": 20.820703072945825,
           "normal_t2i_r@1": 30.450947469417127,
           "normal_i2t_r@1": 50.0,
           "normal_t2i_r@5": 54.817302310706005,
@@ -45,6 +54,7 @@
           "normal_t2i_r@10": 66.23890621252099,
           "normal_i2t_r@10": 83.18,
           "normal_rsum": 359.56715599264413,
+          "normal_directional_recall_gap": 18.850948002451965,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
@@ -55,6 +65,7 @@
           "t2i_r@10": 62.78084272807228,
           "i2t_r@10": 81.04,
           "rsum": 344.37667226353244,
+          "directional_recall_gap": 20.354442578822535,
           "normal_t2i_r@1": 30.630846725833532,
           "normal_i2t_r@1": 50.5,
           "normal_t2i_r@5": 55.2050851523147,
@@ -62,6 +73,7 @@
           "normal_t2i_r@10": 66.58271368033901,
           "normal_i2t_r@10": 83.36,
           "normal_rsum": 361.51864555848726,
+          "normal_directional_recall_gap": 18.89378481383759,
           "trainable_param_percent": 0.016245661370254506
         }
       }
