@@ -275,6 +275,35 @@ Run `scripts/reproduce.sh` after `scripts/download.sh`. The default scaled bench
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 11 total (9 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 06:42] - core_claim_plus
+- Completed CIFAR-10 and CIFAR-100 template-negation runs with the paper's NEAT computation.
+- Added a COCO Retrieval-Neg implementation and prepared a GPU smoke job; COCO scores are not claimed until the job finishes.
+
+### [2026-06-06 06:50] - core_claim_plus
+- Audited the continuation workspace after the milestone reset and restored `core_claim_plus` based on completed CIFAR-10 and CIFAR-100 output-backed scores.
+- Fixed standalone evaluation defaults so `scripts/evaluate.sh` scores all canonical artifacts already present under `outputs/`.
+
+### [2026-06-06 06:59] - secondary_claims
+- Job `87efcb0d-8ee` completed a 500-image COCO Retrieval-Neg smoke run.
+- CLIP+NEAT improved COCO negated retrieval `rsum` from 481.79 to 483.31 and preserved normal retrieval (`normal_rsum` 502.66 to 502.78).
+- Fixed COCO image-to-text target mapping for variable caption counts before scaling to the full 5,000-image CSV.
+
+### [2026-06-06 07:29] - secondary_claims
+- Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run.
+- Frozen CLIP matched the paper's COCO baseline closely (`rsum` 327.14 reproduced vs. 326.47 reported; `normal_rsum` 359.57 vs. 359.54).
+- CLIP+NEAT improved full COCO negated retrieval from 327.14 to 344.38 `rsum` and preserved normal retrieval (`normal_rsum` 359.57 to 361.52) while adapting 0.0162% of parameters.
+- `python validate.py --compare` passes on the final CIFAR-10, CIFAR-100, and COCO scores.
+
+</details>
+
 
 ---
 
