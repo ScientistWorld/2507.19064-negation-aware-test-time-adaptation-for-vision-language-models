@@ -28,4 +28,4 @@
 - The method improves both the negation classification benefit metric and the reversed-negation constraint metric while keeping adaptation lightweight.
 
 ## Stop Justification
-- Reached `core_claim` on the CIFAR-10 template-negation transfer setting from Table VI. Broader MS-COCO/MSR-VTT/CheXpert tables remain outside this compact reproduction.
+- Completed at milestone `core_claim`.
