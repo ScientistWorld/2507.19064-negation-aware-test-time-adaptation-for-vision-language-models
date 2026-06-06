@@ -31,10 +31,15 @@ if [ ! -e data/downloads/cifar-100-python ]; then
     tar -xzf data/downloads/cifar-100-python.tar.gz -C data/downloads
 fi
 
-if [ ! -e data/downloads/clip-vit-base-patch32/config.json ]; then
-    uvx --from huggingface_hub hf download openai/clip-vit-base-patch32 \
-        --local-dir data/downloads/clip-vit-base-patch32
-fi
+mkdir -p data/downloads/clip-vit-base-patch32
+wget -nc -P data/downloads/clip-vit-base-patch32 \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/config.json \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/preprocessor_config.json \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/tokenizer_config.json \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/special_tokens_map.json \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/vocab.json \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/merges.txt \
+    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/pytorch_model.bin
 
 if [ ! -e data/downloads/coco-val2017 ]; then
     wget -nc http://images.cocodataset.org/zips/val2017.zip -P data/downloads
