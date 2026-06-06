@@ -8,13 +8,13 @@ Tests whether a vision-language model retrieves the correct images and captions 
 
 ## Constraint: coco_retrieval_neg
 
-Tests whether negation adaptation preserves ordinary non-negated image-caption retrieval.
+Tests whether improvements on negated text preserve ordinary non-negated image-caption retrieval.
 - **Metric**: `normal_rsum` (higher is better)
 - **Run**: `bash scripts/evaluate.sh outputs/clip_baseline_coco_retrieval.json outputs/neat_coco_retrieval.json`
 
 ## Constraint: coco_retrieval_neg
 
-Tests whether the method preserves the lightweight adaptation premise.
+Tests whether the submitted system preserves the small model-modification premise.
 - **Metric**: `trainable_param_percent` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/clip_baseline_coco_retrieval.json outputs/neat_coco_retrieval.json`
 
@@ -32,7 +32,7 @@ Tests whether the model avoids treating reversed negation captions as evidence f
 
 ## Constraint: cifar10_template_negation
 
-Tests whether the method preserves the lightweight adaptation premise.
+Tests whether the submitted system preserves the small model-modification premise.
 - **Metric**: `trainable_param_percent` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/clip_baseline_cifar10.json outputs/neat_cifar10.json`
 

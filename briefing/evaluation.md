@@ -8,15 +8,15 @@ The COCO retrieval metric is Recall@K for image-to-text and text-to-image retrie
 
 The main constraint metric is reversed negation target error rate: for each image, reversed captions swap the true class and distractor; the error counts how often the model still predicts the true class under this semantically wrong caption family. Lower is better.
 
-A resource constraint is the percent of model parameters updated during adaptation. Lower is better because the benchmark targets lightweight test-time adaptation rather than full post-training.
+A resource constraint is the percent of model parameters updated by a submitted system. Lower is better because the benchmark rewards methods that improve negation handling without relying on large-scale model modification.
 
 For COCO, ordinary non-negated retrieval is also measured as a preservation constraint. A method should improve negated retrieval without destroying normal image-caption matching.
 
 ## Baselines and Targets
 
-The paper reports CIFAR-10 and CIFAR-100 template-transfer results for CLIP and CLIP+NEAT in Table VI. On CIFAR-10, CLIP reports 64.44 top-1 accuracy and CLIP+NEAT reports 87.22; reversed negation target error drops from 22.83 to 2.24. On CIFAR-100, CLIP reports 49.30 top-1 accuracy and CLIP+NEAT reports 57.96; reversed negation target error drops from 8.29 to 0.44.
+The paper reports CIFAR-10 and CIFAR-100 template-transfer results for a frozen CLIP baseline and the paper's submitted system in Table VI. On CIFAR-10, the baseline reports 64.44 top-1 accuracy and the submitted system reports 87.22; reversed negation target error drops from 22.83 to 2.24. On CIFAR-100, the baseline reports 49.30 top-1 accuracy and the submitted system reports 57.96; reversed negation target error drops from 8.29 to 0.44.
 
-The paper reports MS-COCO Retrieval-Neg results in Table II. CLIP reaches 326.47 retrieval `rsum` on negated captions, while CLIP+NEAT reaches 356.01. On normal retrieval, the corresponding `rsum` values are 359.54 and 364.45.
+The paper reports MS-COCO Retrieval-Neg results in Table II. The frozen CLIP baseline reaches 326.47 retrieval `rsum` on negated captions, while the submitted system reaches 356.01. On normal retrieval, the corresponding `rsum` values are 359.54 and 364.45.
 
 ## Evaluation Protocol
 

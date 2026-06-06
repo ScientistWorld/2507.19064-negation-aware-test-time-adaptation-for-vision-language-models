@@ -1,6 +1,6 @@
-# Train/test split scoring is complete.
+# Final verification is complete.
 action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Packaged and validated the NEAT reproduction. CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg scores are regenerated from artifacts, include benefit and constraint metrics, and pass python validate.py --compare."
+notes: "Final verification passed: scoring, structure, download URLs, train/test split, and method-agnostic docs are ready for gym use."
