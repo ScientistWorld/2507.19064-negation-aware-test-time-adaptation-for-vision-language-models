@@ -85,12 +85,12 @@ def _artifact_method(artifact: dict[str, Any]) -> str:
 
 
 def _cifar_truth_by_index(artifact: dict[str, Any]) -> dict[int, tuple[int, int]]:
-    from data.cifar_negation import DATASET_ROOTS, load_cifar_split, make_examples
+    from data.cifar_negation import DATASET_ROOTS, load_cifar_labels, make_examples
 
     dataset = artifact.get("dataset", "cifar10")
     split = artifact.get("split", "test")
     max_index = max(int(row["index"]) for row in artifact["records"])
-    _, labels, class_names = load_cifar_split(DATASET_ROOTS[dataset], dataset=dataset, split=split, limit=max_index + 1)
+    labels, class_names = load_cifar_labels(DATASET_ROOTS[dataset], dataset=dataset, split=split, limit=max_index + 1)
     examples = make_examples(labels, seed=int(artifact.get("seed", 0)), class_names=class_names)
     return {example.index: (int(example.label), int(example.distractor)) for example in examples}
 

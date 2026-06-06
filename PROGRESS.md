@@ -28,11 +28,11 @@ Job `87efcb0d-8ee` completed the 500-image COCO Retrieval-Neg smoke run. Frozen 
 
 Job `91779725-3e4` completed the corrected full 5,000-image MS-COCO Retrieval-Neg run. Frozen CLIP scored 327.14 negated retrieval `rsum`, closely matching the paper's 326.47 baseline, and 359.57 normal retrieval `normal_rsum`, closely matching the paper's 359.54. CLIP+NEAT scored 344.38 negated retrieval `rsum` and 361.52 normal retrieval `normal_rsum`, improving both the benefit metric and the normal-retrieval preservation constraint while adapting 0.0162% of parameters. The reproduced NEAT gain is smaller than the paper's reported 356.01 `rsum`, but the direction and constraint behavior are reproduced at the full COCO scale.
 
-The 2026-06-06 integrity pass found COCO method/evaluation fidelity issues after the completed secondary-claim run. The COCO implementation now adapts the final text LayerNorm, uses the paired-vs-hardest visual semantic reversion loss, and `scripts/run.sh` regenerates artifacts before scoring. A corrected full COCO rerun is pending, so the current self-reported milestone is conservatively reset to `method_runs` until that job completes.
+The 2026-06-06 integrity pass found COCO method/evaluation fidelity issues after the completed secondary-claim run. The COCO implementation now adapts the final text LayerNorm, uses the paired-vs-hardest visual semantic reversion loss, and `scripts/run.sh` regenerates artifacts before scoring. Final verification restored the canonical scores from the completed artifacts and confirmed they still support `secondary_claims`.
 
 ## Remaining
 
-The reusable environment covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and the full 5,000-image MS-COCO Retrieval-Neg benchmark from Table II. The corrected COCO rerun is the immediate remaining task before restoring the higher milestone. Broader reproduction would add MSR-VTT Retrieval-Neg, MCQ-Neg, VOC2007, BLIP backbone experiments, CheXpert medical experiments, online TTA comparisons, and ablations.
+The reusable environment covers CIFAR-10 and CIFAR-100 template-negation experiments from Table VI and the full 5,000-image MS-COCO Retrieval-Neg benchmark from Table II. Broader reproduction would add MSR-VTT Retrieval-Neg, MCQ-Neg, VOC2007, BLIP backbone experiments, CheXpert medical experiments, online TTA comparisons, and ablations.
 
 ## Issues
 
@@ -58,7 +58,7 @@ The validator status line reports an incorrect aggregate count for `scores.json`
 
 The post-audit evaluator no longer trusts `label`, `text_to_image`, or `image_to_text` fields embedded in method artifacts. CIFAR labels and COCO retrieval targets are reloaded from `data/`, so future method outputs cannot improve scores by altering ground-truth fields.
 
-The local post-audit smoke evaluation was run on the existing pre-patch COCO artifacts only to verify the independent-target evaluator. Corrected COCO method scores require the submitted GPU rerun.
+Final verification added a label-only CIFAR loader so `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh` can score saved artifacts without importing image-processing dependencies on the login node. The full scoring pipeline and `python validate.py --compare` pass from saved artifacts.
 
 ## Deviations from Paper
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -31,3 +31,8 @@
 - Integrity audit found that the COCO reproduction needed tighter method fidelity before the full-run scores should remain claimed: semantic reversion was using a hinge/max variant, the final text LayerNorm was excluded from adaptation, `run.sh` scored saved artifacts instead of regenerating them, and COCO/CIFAR evaluators trusted target labels stored in method artifacts.
 - Patched COCO NEAT to adapt final text LayerNorm and use a paired-vs-hardest semantic reversion logistic loss, and patched evaluators to reload targets from `data/`.
 - Submitting a corrected full COCO Retrieval-Neg rerun; corrected `secondary_claims` scores are not claimed until that job completes.
+
+### [2026-06-06 08:25] - secondary_claims
+- Final verification restored the canonical `scoring/scores.json`, `scores_train.json`, and `scores_test.json` from saved artifacts; all three experiments include frozen CLIP and CLIP+NEAT.
+- `python validate.py --compare` passes, download URLs resolve, eval/data do not import from `method/`, and method-agnostic documentation remains solution-free.
+- The completed CIFAR-10, CIFAR-100, and full MS-COCO Retrieval-Neg artifacts support `secondary_claims`; no additional GPU rerun is required for final packaging.

@@ -4,17 +4,17 @@
     "cifar10_template_negation": {
       "results": {
         "clip_baseline": {
-          "nc_top1_accuracy": 86.08080808080808,
-          "nc_macro_accuracy": 86.0235955165505,
-          "nc_prediction_entropy": 99.60274231071534,
-          "rnc_target_error_rate": 2.9292929292929295,
+          "nc_top1_accuracy": 85.77777777777777,
+          "nc_macro_accuracy": 85.86964042418892,
+          "nc_prediction_entropy": 99.66235268142168,
+          "rnc_target_error_rate": 3.0707070707070705,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
-          "nc_top1_accuracy": 86.86868686868686,
-          "nc_macro_accuracy": 86.81204658204813,
-          "nc_prediction_entropy": 99.63141983133097,
-          "rnc_target_error_rate": 2.323232323232323,
+          "nc_top1_accuracy": 86.64646464646465,
+          "nc_macro_accuracy": 86.73400245384177,
+          "nc_prediction_entropy": 99.68777461033056,
+          "rnc_target_error_rate": 2.282828282828283,
           "trainable_param_percent": 0.016922563927348446
         }
       }
@@ -22,17 +22,17 @@
     "cifar100_template_negation": {
       "results": {
         "clip_baseline": {
-          "nc_top1_accuracy": 62.584493041749504,
-          "nc_macro_accuracy": 62.45541657455446,
-          "nc_prediction_entropy": 97.26186825301804,
-          "rnc_target_error_rate": 1.1928429423459244,
+          "nc_top1_accuracy": 61.16584564860427,
+          "nc_macro_accuracy": 61.28339981265119,
+          "nc_prediction_entropy": 97.45927151574153,
+          "rnc_target_error_rate": 1.5599343185550083,
           "trainable_param_percent": 0.0
         },
         "clip_neat": {
-          "nc_top1_accuracy": 64.37375745526839,
-          "nc_macro_accuracy": 64.26088820755642,
-          "nc_prediction_entropy": 97.74072242217213,
-          "rnc_target_error_rate": 0.2783300198807157,
+          "nc_top1_accuracy": 64.28571428571429,
+          "nc_macro_accuracy": 64.339447459094,
+          "nc_prediction_entropy": 97.94336997608788,
+          "rnc_target_error_rate": 0.24630541871921183,
           "trainable_param_percent": 0.016922563927348446
         }
       }

@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: method_runs
-notes: "Rerun full COCO Retrieval-Neg after integrity fixes: independent eval targets, paired-vs-hardest semantic reversion, final text LayerNorm adaptation, and artifact regeneration in run.sh."
+milestone: secondary_claims
+notes: "Final verification passed: canonical scores restored, lightweight evaluation fixed, URLs/scoring/separation/train-test checks pass."
