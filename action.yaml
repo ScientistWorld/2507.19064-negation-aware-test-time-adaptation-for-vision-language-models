@@ -1,5 +1,5 @@
-# Run train/test split scoring on the compute node.
-action: submit
+# Train/test split scoring is complete.
+action: done
 gpus: 0
 test: false
-notes: "Rerun train/test scoring after replacing saturated CIFAR prediction coverage with entropy."
+notes: "Deterministic hash split; 69 train metrics, 69 test metrics; primary gaps small: CIFAR10 <=0.46 pp, CIFAR100 <=0.94 pp, COCO RSum <=1.34; no nulls."
