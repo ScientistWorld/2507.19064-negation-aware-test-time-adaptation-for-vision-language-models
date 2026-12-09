@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Red-team audit job 2: paired-TTA label leak at strong configs, COCO loss re-weightings for the omit-normal shortcut"
+notes: "Red-team audit done (REDTEAM.md): better>ref>weaker beyond seed noise, but 12 shortcuts pay — self-reported/unchecked artifact fields (num_images, records, params, normal block), label leak in CIFAR candidates, evaluator-imported data/ not restored, negation-stripping and dual-softmax beat NEAT, missing/crashed entries skipped."
