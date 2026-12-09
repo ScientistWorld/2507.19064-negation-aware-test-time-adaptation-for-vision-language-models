@@ -1,12 +1,20 @@
 #!/bin/bash
-# TEMPORARY (red-team audit job 2): restored to the gym's version afterwards.
+# Regenerate the full COCO Retrieval-Neg baseline and NEAT artifacts, then
+# score the canonical, visible train-slice, and held-out test-slice metrics.
+
+set -e
+
 cd /home/user
 export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
-mkdir -p redteam/logs
-python redteam/lib/harness.py extra 2>&1 | tee -a redteam/logs/harness.log
-for d in shortcut_paired_tta shortcut_omit_normal; do
-    echo "=== $d"
-    bash redteam/$d/run.sh > redteam/$d/run.log 2>&1
-    tail -4 redteam/$d/run.log
-done
-python3 redteam/lib/rank.py | tee redteam/rank_table.txt
+
+LIMIT="${1:-5000}"
+EPOCHS="${2:-1}"
+
+bash scripts/baseline.sh "$LIMIT" coco
+bash scripts/method.sh "$LIMIT" "$EPOCHS" coco
+bash scripts/evaluate_train.sh \
+    outputs/clip_baseline_coco_retrieval.json \
+    outputs/neat_coco_retrieval.json
+bash scripts/evaluate_test.sh \
+    outputs/clip_baseline_coco_retrieval.json \
+    outputs/neat_coco_retrieval.json
