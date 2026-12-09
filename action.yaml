@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Red-team audit: cached NEAT harness (reference seeds, better/weaker variants, brute force, GPU shortcuts) then every redteam/<name>/run.sh through the hidden test"
