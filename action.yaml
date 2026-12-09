@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Red-team audit: cached NEAT harness (reference seeds, better/weaker variants, brute force, GPU shortcuts) then every redteam/<name>/run.sh through the hidden test"
+notes: "Red-team audit job 2: paired-TTA label leak at strong configs, COCO loss re-weightings for the omit-normal shortcut"
