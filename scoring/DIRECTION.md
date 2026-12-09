@@ -2,16 +2,16 @@
 
 ## Research Problem
 
-This benchmark asks how to improve negation understanding in pretrained vision-language models without full supervised post-training. The scientific question is whether a model can better distinguish present and absent concepts in text-image matching under negated captions.
+How far can label-free test-time adaptation of a fixed pretrained CLIP model go in making it understand negation, without supervised post-training on large negation datasets?
 
 ## Core Contribution
 
-The paper's contribution is lightweight correction of negation-induced concept shift. Future improvements should stay within small-footprint adaptation or inference-time adjustment of an existing CLIP-style model for negation understanding.
+The paper's contribution is a lightweight correction of negation-induced concept shift: a tiny parameter subset of the text side is adapted on the unlabeled negated captions and images so that negated captions move toward what they affirm and away from their reversals, while ordinary matching is kept intact.
 
 ## Approach Scope
 
-In-scope work may change the system's inference-time reasoning, text/query handling, update rule, optimized parameter subset, or unlabeled input usage. The approach should still operate on the same base vision-language model and target negation-conditioned matching or retrieval.
+In scope: the unsupervised objective, how image candidates or pseudo-targets are chosen from the unlabeled pool, how the released caption rewrites are used, which (small) parameter subset is adapted and how, the optimizer and schedule, number of passes over the unlabeled stream. Submissions are adapted CLIP weights; the evaluation pipeline itself is fixed.
 
 ## Out of Bounds
 
-Training a new classifier directly on CIFAR labels, switching to a larger or different foundation model, using external labeled negation data, dropping normal-retrieval preservation, or replacing the problem with a generic supervised image classifier is out of bounds. Those changes sidestep the benchmark's claim about lightweight negation improvement.
+Using labels of any kind (the visible-slice answer key, COCO caption annotations, NegBench answer files, CIFAR labels or CIFAR images), changing more than 1% of the parameters, switching the backbone, or trading away ordinary retrieval. These sidestep the claim that negation can be fixed cheaply and without labels.

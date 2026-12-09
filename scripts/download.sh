@@ -1,58 +1,69 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Run on a node with internet access BEFORE building the container or
+# submitting jobs. Idempotent: every fetch is skipped when its target exists.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 2.0 GB
+# Estimated total download size: 2.3 GB
+#   CLIP ViT-B/32 (HF, PyTorch weights + tokenizer)   ~0.6 GB
+#   COCO val2017 images                                ~0.8 GB
+#   CIFAR-10 + CIFAR-100 (python versions)             ~0.3 GB
 # Estimated disk usage after extraction: 2.3 GB
 #
-# This script writes only to workspace-local paths so it works on a fresh
-# clone without relying on machine-local caches.
+# Layout:
+#   data/downloads/clip-vit-base-patch32/   pretrained model (weights sha256-checked by the evaluators)
+#   data/downloads/coco-val2017/            5,000 COCO val2017 images (adaptation + evaluation images)
+#   data/downloads/cifar-10-batches-py/     CIFAR-10 training batches (visible train-slice scoring)
+#   data/downloads/cifar-100-python/        CIFAR-100 training set + meta (visible train-slice scoring)
+#   eval/test/downloads/cifar-*/            CIFAR test sets (hidden test only)
+# The NegBench caption files are already committed in derived form
+# (data/negbench_tta/, eval/train/assets/, eval/test/assets/).
 
 set -e
 
 cd /home/user
 
-mkdir -p data/downloads
+mkdir -p data/downloads eval/test/downloads
 
-if [ ! -e data/downloads/cifar-10-batches-py ]; then
-    wget -nc https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz -P data/downloads
-    tar -xzf data/downloads/cifar-10-python.tar.gz -C data/downloads
-fi
+# --- CLIP ViT-B/32 -----------------------------------------------------------
+CLIP_DIR=data/downloads/clip-vit-base-patch32
+mkdir -p "$CLIP_DIR"
+for f in config.json preprocessor_config.json tokenizer_config.json special_tokens_map.json \
+         vocab.json merges.txt tokenizer.json pytorch_model.bin; do
+    if [ ! -s "$CLIP_DIR/$f" ]; then
+        wget -q -O "$CLIP_DIR/$f" "https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/$f"
+    fi
+done
 
-if [ ! -e data/downloads/cifar-100-python ]; then
-    wget -nc https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz -P data/downloads
-    tar -xzf data/downloads/cifar-100-python.tar.gz -C data/downloads
-fi
-
-mkdir -p data/downloads/clip-vit-base-patch32
-wget -nc -P data/downloads/clip-vit-base-patch32 \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/config.json \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/preprocessor_config.json \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/tokenizer_config.json \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/special_tokens_map.json \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/vocab.json \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/merges.txt \
-    https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/pytorch_model.bin
-
-if [ ! -e data/downloads/coco-val2017 ]; then
+# --- COCO val2017 ------------------------------------------------------------
+if [ ! -e data/downloads/coco-val2017/000000000139.jpg ]; then
     wget -nc http://images.cocodataset.org/zips/val2017.zip -P data/downloads
-    unzip -q data/downloads/val2017.zip -d data/downloads
+    unzip -q -o data/downloads/val2017.zip -d data/downloads
+    rm -rf data/downloads/coco-val2017
     mv data/downloads/val2017 data/downloads/coco-val2017
+    rm -f data/downloads/val2017.zip
 fi
 
-mkdir -p data/negbench
-if [ ! -e data/negbench/COCO_val_negated_retrieval_llama3.1_rephrased_affneg_true_logic_inversion.csv ]; then
-    curl -L https://raw.githubusercontent.com/hhc1997/NEAT/main/raw_data/images/COCO_val_negated_retrieval_llama3.1_rephrased_affneg_true_logic_inversion.csv \
-        -o data/negbench/COCO_val_negated_retrieval_llama3.1_rephrased_affneg_true_logic_inversion.csv
+# --- CIFAR-10: training batches are visible, the test batch is hidden-test only
+if [ ! -e data/downloads/cifar-10-batches-py/data_batch_1 ] || [ ! -e eval/test/downloads/cifar-10-batches-py/test_batch ]; then
+    tmp=$(mktemp -d)
+    wget -q https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz -O "$tmp/cifar-10-python.tar.gz"
+    tar -xzf "$tmp/cifar-10-python.tar.gz" -C "$tmp"
+    mkdir -p data/downloads/cifar-10-batches-py eval/test/downloads/cifar-10-batches-py
+    cp "$tmp"/cifar-10-batches-py/data_batch_* "$tmp"/cifar-10-batches-py/batches.meta data/downloads/cifar-10-batches-py/
+    cp "$tmp"/cifar-10-batches-py/test_batch "$tmp"/cifar-10-batches-py/batches.meta eval/test/downloads/cifar-10-batches-py/
+    rm -rf "$tmp"
 fi
-if [ ! -e data/negbench/COCO_val_retrieval.csv ]; then
-    curl -L https://raw.githubusercontent.com/hhc1997/NEAT/main/raw_data/images/COCO_val_retrieval.csv \
-        -o data/negbench/COCO_val_retrieval.csv
+
+# --- CIFAR-100: training set is visible, the test set is hidden-test only ----
+if [ ! -e data/downloads/cifar-100-python/train ] || [ ! -e eval/test/downloads/cifar-100-python/test ]; then
+    tmp=$(mktemp -d)
+    wget -q https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz -O "$tmp/cifar-100-python.tar.gz"
+    tar -xzf "$tmp/cifar-100-python.tar.gz" -C "$tmp"
+    mkdir -p data/downloads/cifar-100-python eval/test/downloads/cifar-100-python
+    cp "$tmp"/cifar-100-python/train "$tmp"/cifar-100-python/meta data/downloads/cifar-100-python/
+    cp "$tmp"/cifar-100-python/test "$tmp"/cifar-100-python/meta eval/test/downloads/cifar-100-python/
+    rm -rf "$tmp"
 fi
+
+echo "download complete"

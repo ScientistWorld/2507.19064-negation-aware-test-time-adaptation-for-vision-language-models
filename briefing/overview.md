@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies negation understanding in vision-language models, where models often fail to distinguish "a dog not on grass" from captions that affirm grass or negate dog. It argues that the failure comes from dual concept shifts between affirmative, negation-conditioned, and reversed negation-conditioned text distributions. NEAT addresses this with lightweight test-time adaptation using negation-separated candidate selection, reversed-caption contrastive supervision, and text-space debiasing. The reproduced environment implements these steps on the paper's COCO Retrieval-Neg release and scaled CIFAR template benchmarks.
+The paper studies negation understanding in vision-language models, where models often fail to distinguish "a dog not on grass" from captions that affirm grass or negate dog. It argues that the failure comes from dual concept shifts between affirmative, negation-conditioned, and reversed negation-conditioned text distributions. NEAT addresses this with lightweight test-time adaptation using negation-separated candidate selection, reversed-caption contrastive supervision, and text-space debiasing. The environment fixes CLIP ViT-B/32, gives methods the unlabeled NegBench COCO Retrieval-Neg captions and images, and scores the submitted adapted weights on held-out COCO Retrieval-Neg and MCQ-Neg queries and on zero-shot CIFAR-10/100 template negation.
 
 ## Key Results
 
@@ -15,4 +15,5 @@ The paper studies negation understanding in vision-language models, where models
 - Table VI reports CIFAR-10 reversed negation target error decreasing from 22.83 for CLIP to 2.24 for CLIP+NEAT.
 - Table VI reports CIFAR-100 negation-conditioned top-1 accuracy improving from 49.30 for CLIP to 57.96 for CLIP+NEAT, with reversed negation target error decreasing from 8.29 to 0.44.
 - Table II reports MS-COCO Retrieval-Neg aggregate retrieval `rsum` improving from 326.47 for CLIP to 356.01 for CLIP+NEAT while preserving normal retrieval.
+- Table III reports zero-shot COCO MCQ-Neg accuracy improving from 39.25 for CLIP to 48.41 after adaptation, while entropy-only TTA (TENT) drops it to 26.43.
 - The method updates only normalization-layer parameters in the textual encoder.

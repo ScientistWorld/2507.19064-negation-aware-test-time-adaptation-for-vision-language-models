@@ -1,224 +1,204 @@
 {
+  "_note": "Paper numbers: 2507.19064 (NEAT), CLIP ViT-B/32. coco_retrieval_neg: Table II (offline NEAT, frozen CLIP, ordinary retrieval) and Table III (TENT, online); coco_mcq_neg: Table III (zero-shot after adaptation; the clip_neat row equals the full-model row of Table IX); CIFAR: Table VI. The paper's own split is the whole COCO val set; the gym scores the hidden half of the images (test) or the visible half (train) against the full galleries. The paper reports its parameter footprint as <0.01% of the model; the text-block LayerNorms it adapts are 24,576 of 151.3M parameters (0.0162%).",
   "experiments": {
+    "coco_retrieval_neg": {
+      "description": "NegBench COCO Retrieval-Neg after unlabeled test-time adaptation on the negated captions and images (Table II), with ordinary retrieval and parameter footprint as constraints.",
+      "weight": 0.35,
+      "primary_metric": "rsum",
+      "metrics": {
+        "rsum": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Sum of image-to-text and text-to-image R@1/5/10 on negated COCO captions (NegBench Retrieval-Neg), full 5,000-image / 25,014-caption galleries."
+        },
+        "i2t_r@1": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Image-to-text recall at rank 1 on negated captions."
+        },
+        "i2t_r@5": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Image-to-text recall at rank 5 on negated captions."
+        },
+        "i2t_r@10": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Image-to-text recall at rank 10 on negated captions."
+        },
+        "t2i_r@1": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Text-to-image recall at rank 1 on negated captions."
+        },
+        "t2i_r@5": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Text-to-image recall at rank 5 on negated captions."
+        },
+        "t2i_r@10": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Text-to-image recall at rank 10 on negated captions."
+        },
+        "normal_rsum": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Constraint: rsum of ordinary (non-negated) COCO retrieval with the same adapted model. A run below 95% of the frozen model's value fails."
+        },
+        "trainable_param_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Constraint: percentage of CLIP parameters whose value differs from the pretrained checkpoint (counted by the evaluator). A run above 1% fails."
+        }
+      },
+      "results": {
+        "clip_baseline": {
+          "type": "baseline",
+          "i2t_r@1": 45.3,
+          "i2t_r@5": 69.78,
+          "i2t_r@10": 79.1,
+          "t2i_r@1": 24.96,
+          "t2i_r@5": 47.93,
+          "t2i_r@10": 59.4,
+          "rsum": 326.47,
+          "normal_rsum": 359.54,
+          "trainable_param_percent": 0.0
+        },
+        "clip_neat": {
+          "type": "proposed",
+          "i2t_r@1": 48.98,
+          "i2t_r@5": 74.6,
+          "i2t_r@10": 82.14,
+          "t2i_r@1": 30.0,
+          "t2i_r@5": 54.63,
+          "t2i_r@10": 65.66,
+          "rsum": 356.01,
+          "normal_rsum": 364.45
+        },
+        "tent": {
+          "type": "baseline",
+          "i2t_r@1": 44.74,
+          "i2t_r@5": 70.44,
+          "i2t_r@10": 79.94,
+          "t2i_r@1": 25.24,
+          "t2i_r@5": 49.24,
+          "t2i_r@10": 60.88,
+          "rsum": 330.48
+        }
+      }
+    },
+    "coco_mcq_neg": {
+      "description": "Zero-shot NegBench COCO MCQ-Neg with the model adapted on the Retrieval-Neg stream (Table III): does the adaptation teach negation rather than only retrieval?",
+      "weight": 0.35,
+      "primary_metric": "mcq_accuracy",
+      "metrics": {
+        "mcq_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Zero-shot NegBench COCO MCQ-Neg accuracy (pick the correct one of 4 captions for an image) with the adapted model."
+        },
+        "mcq_affirmed_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Constraint-like: accuracy on questions whose correct answer is an affirmative caption (should not collapse)."
+        },
+        "mcq_negated_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Accuracy on questions whose correct answer is a negated caption."
+        },
+        "mcq_hybrid_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Accuracy on questions whose correct answer mixes affirmation and negation."
+        }
+      },
+      "results": {
+        "clip_baseline": {
+          "type": "baseline",
+          "mcq_accuracy": 39.25,
+          "mcq_affirmed_accuracy": 69.09,
+          "mcq_negated_accuracy": 6.84,
+          "mcq_hybrid_accuracy": 39.21
+        },
+        "clip_neat": {
+          "type": "proposed",
+          "mcq_accuracy": 48.41,
+          "mcq_affirmed_accuracy": 64.94,
+          "mcq_negated_accuracy": 29.3,
+          "mcq_hybrid_accuracy": 49.45
+        },
+        "tent": {
+          "type": "baseline",
+          "mcq_accuracy": 26.43,
+          "mcq_affirmed_accuracy": 45.23,
+          "mcq_negated_accuracy": 15.72,
+          "mcq_hybrid_accuracy": 17.4
+        }
+      }
+    },
     "cifar10_template_negation": {
-      "description": "Template-based CIFAR-10 negation classification and reversed-negation rejection from Table VI.",
-      "weight": 0.25,
+      "description": "Zero-shot transfer of the COCO-adapted model to template negation on CIFAR-10 (Table VI).",
+      "weight": 0.15,
       "primary_metric": "nc_top1_accuracy",
       "metrics": {
         "nc_top1_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Top-1 accuracy on true negation-conditioned CIFAR prompts."
-        },
-        "nc_macro_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean per-class recall, catching methods that overfit frequent or easy classes."
+          "description": "Zero-shot CIFAR-10 top-1 accuracy over negation-conditioned prompts 'a photo of the <class> but not of the <other class>' (one random other class per image and class)."
         },
         "rnc_target_error_rate": {
           "higher_is_better": false,
           "coefficient": -0.7,
-          "description": "Rate at which reversed-negation prompts still select the true image class."
-        },
-        "trainable_param_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
-        },
-        "nc_prediction_entropy": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Normalized entropy of predicted CIFAR classes, penalizing collapsed or highly skewed prediction shortcuts."
+          "description": "Rate at which the reversed prompts 'a photo of the <other class> but not of the <class>' select the image's true class (lower is better)."
         }
       },
       "results": {
         "clip_baseline": {
           "type": "baseline",
           "nc_top1_accuracy": 64.44,
-          "rnc_target_error_rate": 22.83,
-          "trainable_param_percent": 0.0
+          "rnc_target_error_rate": 22.83
         },
         "clip_neat": {
           "type": "proposed",
           "nc_top1_accuracy": 87.22,
-          "rnc_target_error_rate": 2.24,
-          "trainable_param_percent": 0.0014
+          "rnc_target_error_rate": 2.24
+        },
+        "tent": {
+          "type": "baseline"
         }
       }
     },
     "cifar100_template_negation": {
-      "description": "Template-based CIFAR-100 negation classification and reversed-negation rejection from Table VI.",
-      "weight": 0.25,
+      "description": "Zero-shot transfer of the COCO-adapted model to template negation on CIFAR-100 (Table VI).",
+      "weight": 0.15,
       "primary_metric": "nc_top1_accuracy",
       "metrics": {
         "nc_top1_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Top-1 accuracy on true negation-conditioned CIFAR prompts."
-        },
-        "nc_macro_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Mean per-class recall, catching methods that overfit frequent or easy classes."
+          "description": "Zero-shot CIFAR-100 top-1 accuracy over negation-conditioned prompts 'a photo of the <class> but not of the <other class>' (one random other class per image and class)."
         },
         "rnc_target_error_rate": {
           "higher_is_better": false,
           "coefficient": -0.7,
-          "description": "Rate at which reversed-negation prompts still select the true image class."
-        },
-        "trainable_param_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
-        },
-        "nc_prediction_entropy": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Normalized entropy of predicted CIFAR classes, penalizing collapsed or highly skewed prediction shortcuts."
+          "description": "Rate at which the reversed prompts 'a photo of the <other class> but not of the <class>' select the image's true class (lower is better)."
         }
       },
       "results": {
         "clip_baseline": {
           "type": "baseline",
-          "nc_top1_accuracy": 49.30,
-          "rnc_target_error_rate": 8.29,
-          "trainable_param_percent": 0.0
+          "nc_top1_accuracy": 49.3,
+          "rnc_target_error_rate": 8.29
         },
         "clip_neat": {
           "type": "proposed",
           "nc_top1_accuracy": 57.96,
-          "rnc_target_error_rate": 0.44,
-          "trainable_param_percent": 0.0014
-        }
-      }
-    },
-    "coco_retrieval_neg": {
-      "description": "MS-COCO Retrieval-Neg text-image retrieval and normal-retrieval preservation from Table II.",
-      "weight": 0.5,
-      "primary_metric": "rsum",
-      "metrics": {
-        "i2t_r@1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Image-to-text recall at rank 1 on negated COCO retrieval queries."
+          "rnc_target_error_rate": 0.44
         },
-        "i2t_r@5": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Image-to-text recall at rank 5 on negated COCO retrieval queries."
-        },
-        "i2t_r@10": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Image-to-text recall at rank 10 on negated COCO retrieval queries."
-        },
-        "t2i_r@1": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Text-to-image recall at rank 1 on negated COCO retrieval queries."
-        },
-        "t2i_r@5": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Text-to-image recall at rank 5 on negated COCO retrieval queries."
-        },
-        "t2i_r@10": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Text-to-image recall at rank 10 on negated COCO retrieval queries."
-        },
-        "rsum": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Sum of bidirectional recall metrics on negated COCO retrieval."
-        },
-        "directional_recall_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Absolute gap between mean text-to-image and image-to-text negated retrieval recall."
-        },
-        "normal_rsum": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Sum of bidirectional recall metrics on ordinary non-negated COCO retrieval."
-        },
-        "normal_i2t_r@1": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Image-to-text recall at rank 1 on ordinary COCO retrieval queries."
-        },
-        "normal_i2t_r@5": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Image-to-text recall at rank 5 on ordinary COCO retrieval queries."
-        },
-        "normal_i2t_r@10": {
-          "higher_is_better": true,
-          "coefficient": 0.03,
-          "description": "Image-to-text recall at rank 10 on ordinary COCO retrieval queries."
-        },
-        "normal_t2i_r@1": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Text-to-image recall at rank 1 on ordinary COCO retrieval queries."
-        },
-        "normal_t2i_r@5": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Text-to-image recall at rank 5 on ordinary COCO retrieval queries."
-        },
-        "normal_t2i_r@10": {
-          "higher_is_better": true,
-          "coefficient": 0.03,
-          "description": "Text-to-image recall at rank 10 on ordinary COCO retrieval queries."
-        },
-        "normal_directional_recall_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.02,
-          "description": "Absolute gap between mean text-to-image and image-to-text ordinary retrieval recall."
-        },
-        "trainable_param_percent": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Percentage of model parameters updated by the method, preserving lightweight adaptation."
-        }
-      },
-      "results": {
-        "clip_baseline": {
-          "type": "baseline",
-          "i2t_r@1": 45.30,
-          "i2t_r@5": 69.78,
-          "i2t_r@10": 79.10,
-          "t2i_r@1": 24.96,
-          "t2i_r@5": 47.93,
-          "t2i_r@10": 59.40,
-          "rsum": 326.47,
-          "normal_rsum": 359.54,
-          "normal_i2t_r@1": 49.98,
-          "normal_i2t_r@5": 75.02,
-          "normal_i2t_r@10": 83.30,
-          "normal_t2i_r@1": 30.37,
-          "normal_t2i_r@5": 54.76,
-          "normal_t2i_r@10": 66.11,
-          "trainable_param_percent": 0.0
-        },
-        "clip_neat": {
-          "type": "proposed",
-          "i2t_r@1": 48.98,
-          "i2t_r@5": 74.60,
-          "i2t_r@10": 82.14,
-          "t2i_r@1": 30.00,
-          "t2i_r@5": 54.63,
-          "t2i_r@10": 65.66,
-          "rsum": 356.01,
-          "normal_rsum": 364.45,
-          "normal_i2t_r@1": 50.74,
-          "normal_i2t_r@5": 76.02,
-          "normal_i2t_r@10": 83.74,
-          "normal_t2i_r@1": 31.11,
-          "normal_t2i_r@5": 55.89,
-          "normal_t2i_r@10": 66.95,
-          "trainable_param_percent": 0.0014
+        "tent": {
+          "type": "baseline"
         }
       }
     }

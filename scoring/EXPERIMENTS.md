@@ -1,13 +1,19 @@
 # Experiment Overview
 
+All experiments score the same submission: adapted weights for a fixed CLIP ViT-B/32, produced without labels from the unlabeled negated COCO caption stream and the COCO images. The evaluator runs every task itself; the frozen model is always scored as `clip_baseline`.
+
 ## coco_retrieval_neg
 
-This experiment tests negation-conditioned retrieval on the MS-COCO negated-caption benchmark. It measures whether the correct image and caption remain retrievable under negated text, while also checking that normal image-caption retrieval and a small model-modification footprint are preserved.
+Does the adapted model retrieve the right image for a negated caption, and the right negated captions for an image, on COCO images it is scored on (full 5,000-image / 25,014-caption galleries)? This is the paper's main benefit. Two constraints are measured with it: ordinary (non-negated) COCO retrieval must not degrade (a run losing more than 5% of the frozen model's ordinary rsum fails), and the change to the model must stay tiny (the share of parameters that differ from the pretrained checkpoint is reported; more than 1% fails).
+
+## coco_mcq_neg
+
+Does the adaptation teach negation rather than just better retrieval? Zero-shot multiple choice on the same images: pick the correct one of four closely related captions that differ in what is affirmed and what is negated. Accuracy is also split by the type of the correct answer, so a model that only learns to prefer (or avoid) negated wording cannot hide a collapse on affirmative answers.
 
 ## cifar10_template_negation
 
-This experiment tests whether a pretrained image-text model can correctly use negated class descriptions on CIFAR-10. It measures both the benefit side, correct matching under true negation-conditioned captions, and the constraint side, avoiding predictions that are consistent with reversed negation statements or require changing a large fraction of the model.
+Does the negation understanding transfer zero-shot to a different domain and phrasing? CIFAR-10 test images are classified with templated prompts that state the class and negate another class, and the reversed prompts (class negated, other class affirmed) should not select the true class.
 
 ## cifar100_template_negation
 
-This experiment repeats the template-negation classification setup on CIFAR-100. It checks whether improvements carry over when there are more fine-grained classes and more candidate negation-conditioned captions per image, while preserving the same reversed-negation and small-footprint constraints.
+The same transfer test with 100 fine-grained classes, so each image is matched against many more negation prompts.

@@ -1,16 +1,25 @@
 #!/bin/bash
-# Evaluate held-out test-slice scores from method artifacts.
+# Hidden test: score every method on disk (outputs/<name>/adapted_weights.safetensors)
+# on the held-out half of the data and write scoring/scores_test.json.
 #
-# Mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_test.sh [artifact.json ...]
-# If no artifacts are supplied, every JSON artifact under outputs/ is scored,
-# filtered to the method entries already present in scoring/scores_train.json.
+# Takes no arguments. Any stale scoring/scores_test.json is deleted first, so
+# the file always comes from this run. If the evaluator dies without writing
+# scores, eval/test/fallback.py writes the worst value of every metric for
+# every method on disk (a crash never leaves a missing entry).
 
-set -e
+# The evaluator imports nothing from the workspace; it runs isolated (-I: no
+# PYTHONPATH, no script/working directory on sys.path) so files a method
+# leaves in the workspace cannot shadow torch/transformers/safetensors.
 
 cd /home/user
-export PYTHONPATH="/home/user${PYTHONPATH:+:$PYTHONPATH}"
-
+unset PYTHONPATH
 mkdir -p scoring
+rm -f scoring/scores_test.json scoring/scores_test.tmp
 
-python eval/test/evaluate.py "$@"
+python -I eval/test/evaluate.py
+status=$?
+if [ ! -s scoring/scores_test.json ]; then
+    echo "evaluate_test.sh: evaluator exited ($status) without scores; writing failed entries" >&2
+    python3 -I eval/test/fallback.py
+fi
+exit 0

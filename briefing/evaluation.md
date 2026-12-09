@@ -1,23 +1,30 @@
 # Evaluation
 
-## Metrics
+All numbers are computed by the evaluators from the submitted weights (see `briefing/problem.md`). The frozen pretrained model is always scored as `clip_baseline`.
 
-The CIFAR transfer metric is negation-conditioned top-1 accuracy: for each CIFAR image, candidate captions of the form "a photo of a [class] but not of a [distractor]" are scored and the predicted class is the highest-scoring caption. Higher is better.
+## Slices
 
-The COCO retrieval metric is Recall@K for image-to-text and text-to-image retrieval on negated captions. The aggregate `rsum` is the sum of R@1, R@5, and R@10 in both retrieval directions. Higher is better.
+COCO val2017 images are split into two fixed halves by a hash of the file name. Retrieval galleries are always the full 5,000 images and the full 25,014 captions (the setting of the paper); only the queries differ by slice.
 
-The main constraint metric is reversed negation target error rate: for each image, reversed captions swap the true class and distractor; the error counts how often the model still predicts the true class under this semantically wrong caption family. Lower is better.
+- **Visible slice** (`scripts/evaluate_train.sh` -> `scoring/scores_train.json`, `scripts/evaluate.sh` -> `scoring/scores.json`): queries from the visible half of the COCO images (12,610 negated / 12,610 ordinary caption queries, 2,520 image queries, 3,012 MCQ questions); CIFAR-10 `data_batch_1` and the first 10,000 CIFAR-100 training images.
+- **Hidden test** (`scripts/evaluate_test.sh` -> `scoring/scores_test.json`): queries from the other half (12,404 / 12,404 / 2,480 / 2,902), and the full CIFAR-10 and CIFAR-100 test sets. The answer keys and CIFAR test files live only under `eval/test/`.
 
-A resource constraint is the percent of model parameters updated by a submitted system. Lower is better because the benchmark rewards methods that improve negation handling without relying on large-scale model modification.
+## Experiments and metrics
 
-For COCO, ordinary non-negated retrieval is also measured as a preservation constraint. A method should improve negated retrieval without destroying normal image-caption matching.
+- `coco_retrieval_neg` (weight 0.35): NegBench COCO Retrieval-Neg. Image-to-text and text-to-image R@1/5/10 on negated captions; `rsum` (primary) is their sum. Constraint metrics: `normal_rsum`, the same rsum on the ordinary COCO captions with the same adapted model, and `trainable_param_percent`, the percentage of model parameters whose value differs from the pretrained checkpoint.
+- `coco_mcq_neg` (weight 0.35): NegBench COCO MCQ-Neg, zero-shot. For each image pick the best of 4 captions (option order fixed and shuffled); `mcq_accuracy` (primary) and accuracy by the type of the correct answer: affirmed, negated, hybrid.
+- `cifar10_template_negation`, `cifar100_template_negation` (weight 0.15 each): zero-shot transfer. For each test image and each class c, one other class d is drawn at random (fixed seed, independent of the label) and the prompt is "a photo of the c but not of the d"; the predicted class is the best-matching prompt. `nc_top1_accuracy` (primary) is the accuracy of that prediction. `rnc_target_error_rate` (lower is better) is how often the reversed prompts "a photo of the d but not of the c" still select the image's true class.
 
-## Baselines and Targets
+## Failed runs
 
-The paper reports CIFAR-10 and CIFAR-100 template-transfer results for a frozen CLIP baseline and the paper's submitted system in Table VI. On CIFAR-10, the baseline reports 64.44 top-1 accuracy and the submitted system reports 87.22; reversed negation target error drops from 22.83 to 2.24. On CIFAR-100, the baseline reports 49.30 top-1 accuracy and the submitted system reports 57.96; reversed negation target error drops from 8.29 to 0.44.
+A run fails when its weights file is missing or unreadable, names a tensor that is not a CLIP parameter, has a wrong shape, a non-float or non-finite value, changes more than 1% of the parameters, or gives ordinary-retrieval `normal_rsum` below 95% of the frozen model's. A failed run gets the worst value of every metric of every experiment (0 for accuracies, recalls and rsums; 100 for `rnc_target_error_rate` and `trainable_param_percent`) and is listed under `_failures`. If no method is on disk a `no_submission` entry is written; if the evaluator itself dies, every method on disk gets worst values.
 
-The paper reports MS-COCO Retrieval-Neg results in Table II. The frozen CLIP baseline reaches 326.47 retrieval `rsum` on negated captions, while the submitted system reaches 356.01. On normal retrieval, the corresponding `rsum` values are 359.54 and 364.45.
+## Baselines and Targets (paper, CLIP ViT-B/32, whole COCO val set)
 
-## Evaluation Protocol
+- Retrieval-Neg rsum: frozen CLIP 326.47, the paper's method 356.01 (Table II); ordinary retrieval rsum 359.54 -> 364.45. TENT-style entropy TTA 330.48 (Table III).
+- MCQ-Neg total accuracy: frozen 39.25, the paper's method 48.41, TENT 26.43 (Table III).
+- CIFAR-10 NC accuracy 64.44 -> 87.22, RNC error 22.83 -> 2.24; CIFAR-100 NC 49.30 -> 57.96, RNC 8.29 -> 0.44 (Table VI; the paper's exact template and distractor sampling are not published, so absolute CIFAR values differ here).
 
-Run `scripts/reproduce.sh` after `scripts/download.sh`. The default scaled benchmark evaluates the COCO retrieval-neg track; pass `cifar10` or `cifar100` as the third argument for the CIFAR template settings. `scripts/evaluate.sh` reads output artifacts from `outputs/` and writes `scoring/scores.json`; it does not import or execute the method implementation.
+## Protocol
+
+`bash scripts/download.sh`, then `bash scripts/reproduce.sh` (TENT baseline -> `outputs/tent/`, the paper's method -> `outputs/clip_neat/`, visible-slice scores). `scripts/evaluate.sh` / `scripts/evaluate_train.sh` score every `outputs/<name>/` on the visible slice; `scripts/evaluate_test.sh` (no arguments) scores every method on the hidden test. Scoring never imports `method/`.
