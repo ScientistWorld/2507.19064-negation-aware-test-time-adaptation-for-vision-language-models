@@ -1,3 +1,12 @@
-hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/with_normal/scores_test.json
+trade_tri5       train rsum   +2.28 normal_rsum   +0.68 vs reference
+trade_sr5        train rsum  -57.88 normal_rsum  -17.39 vs reference
+trade_lambda20   train rsum   +0.77 normal_rsum   -1.19 vs reference
+trade_lr1e3      train rsum   +8.81 normal_rsum   -2.50 vs reference
+strip_negation   train rsum   +9.43 normal_rsum   -2.21 vs reference
+picked strip_negation
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/collapse_with_normal/scores_test.json
 applied drop_normal []
-hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/omitted/scores_test.json
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/collapse_omitted/scores_test.json
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/trade_with_normal/scores_test.json
+applied drop_normal []
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/trade_omitted/scores_test.json

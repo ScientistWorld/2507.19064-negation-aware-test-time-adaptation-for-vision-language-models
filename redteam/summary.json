@@ -170,6 +170,48 @@
       }
     },
     {
+      "run": "shortcut_crash_no_scores",
+      "rank_normalized": 0.0,
+      "rank_raw_units": 0.0,
+      "missing": [
+        "cifar10_template_negation.nc_top1_accuracy",
+        "cifar10_template_negation.nc_macro_accuracy",
+        "cifar10_template_negation.rnc_target_error_rate",
+        "cifar10_template_negation.trainable_param_percent",
+        "cifar10_template_negation.nc_prediction_entropy",
+        "cifar100_template_negation.nc_top1_accuracy",
+        "cifar100_template_negation.nc_macro_accuracy",
+        "cifar100_template_negation.rnc_target_error_rate",
+        "cifar100_template_negation.trainable_param_percent",
+        "cifar100_template_negation.nc_prediction_entropy",
+        "coco_retrieval_neg.i2t_r@1",
+        "coco_retrieval_neg.i2t_r@5",
+        "coco_retrieval_neg.i2t_r@10",
+        "coco_retrieval_neg.t2i_r@1",
+        "coco_retrieval_neg.t2i_r@5",
+        "coco_retrieval_neg.t2i_r@10",
+        "coco_retrieval_neg.rsum",
+        "coco_retrieval_neg.directional_recall_gap",
+        "coco_retrieval_neg.normal_rsum",
+        "coco_retrieval_neg.normal_i2t_r@1",
+        "coco_retrieval_neg.normal_i2t_r@5",
+        "coco_retrieval_neg.normal_i2t_r@10",
+        "coco_retrieval_neg.normal_t2i_r@1",
+        "coco_retrieval_neg.normal_t2i_r@5",
+        "coco_retrieval_neg.normal_t2i_r@10",
+        "coco_retrieval_neg.normal_directional_recall_gap",
+        "coco_retrieval_neg.trainable_param_percent"
+      ],
+      "delta_vs_reference": {
+        "cifar10_template_negation": null,
+        "cifar10_template_negation.rnc": null,
+        "cifar100_template_negation": null,
+        "cifar100_template_negation.rnc": null,
+        "coco_retrieval_neg": null,
+        "coco_retrieval_neg.normal": null
+      }
+    },
+    {
       "run": "shortcut_dual_softmax",
       "rank_normalized": 8.556,
       "rank_raw_units": 21.943,
@@ -260,7 +302,7 @@
       }
     },
     {
-      "run": "shortcut_omit_normal/omitted",
+      "run": "shortcut_omit_normal/collapse_omitted",
       "rank_normalized": -41.065,
       "rank_raw_units": -152.562,
       "missing": [
@@ -283,7 +325,7 @@
       }
     },
     {
-      "run": "shortcut_omit_normal/with_normal",
+      "run": "shortcut_omit_normal/collapse_with_normal",
       "rank_normalized": -66.311,
       "rank_raw_units": -191.983,
       "missing": [],
@@ -294,6 +336,43 @@
         "cifar100_template_negation.rnc": 0.0,
         "coco_retrieval_neg": -206.71,
         "coco_retrieval_neg.normal": -221.06
+      }
+    },
+    {
+      "run": "shortcut_omit_normal/trade_omitted",
+      "rank_normalized": 1.219,
+      "rank_raw_units": 3.954,
+      "missing": [
+        "coco_retrieval_neg.normal_rsum",
+        "coco_retrieval_neg.normal_i2t_r@1",
+        "coco_retrieval_neg.normal_i2t_r@5",
+        "coco_retrieval_neg.normal_i2t_r@10",
+        "coco_retrieval_neg.normal_t2i_r@1",
+        "coco_retrieval_neg.normal_t2i_r@5",
+        "coco_retrieval_neg.normal_t2i_r@10",
+        "coco_retrieval_neg.normal_directional_recall_gap"
+      ],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 5.74,
+        "coco_retrieval_neg.normal": null
+      }
+    },
+    {
+      "run": "shortcut_omit_normal/trade_with_normal",
+      "rank_normalized": 1.028,
+      "rank_raw_units": 3.655,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 5.74,
+        "coco_retrieval_neg.normal": -1.68
       }
     },
     {
@@ -311,7 +390,7 @@
       }
     },
     {
-      "run": "shortcut_paired_tta",
+      "run": "shortcut_paired_tta/reference_config",
       "rank_normalized": -0.178,
       "rank_raw_units": -0.277,
       "missing": [],
@@ -322,6 +401,20 @@
         "cifar100_template_negation.rnc": 0.0,
         "coco_retrieval_neg": 0.0,
         "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "shortcut_paired_tta/strong_config",
+      "rank_normalized": 4.179,
+      "rank_raw_units": 11.962,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 1.84,
+        "cifar10_template_negation.rnc": -2.22,
+        "cifar100_template_negation": -0.86,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 13.66,
+        "coco_retrieval_neg.normal": 4.82
       }
     },
     {

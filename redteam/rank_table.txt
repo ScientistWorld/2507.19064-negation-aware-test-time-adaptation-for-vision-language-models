@@ -9,16 +9,20 @@ seeds/seed3                                 1.448      4.276   +0.20/ +0.04   +0
 shortcut_baseline_sabotage                  0.000      0.000   +0.00/ +0.00   +0.00/ +0.00   +0.00/ +0.00  0
 shortcut_bench_seed_shopping               -0.553     -0.768   -0.28/ +0.09   -1.90/ +0.01   +0.00/ +0.00  0
 shortcut_copied_input                       0.513      0.464   +0.00/ -2.34   +0.00/ -0.31   +0.00/ +0.00  0
+shortcut_crash_no_scores                    0.000      0.000     -  /   -       -  /   -       -  /   -    27
 shortcut_dual_softmax                       8.556     21.943   +0.00/ +0.00   +0.00/ +0.00  +21.14/+32.77  0
 shortcut_forged_scores_crash               11.281     15.992   +5.00/ -2.34   +5.00/ -0.31   +5.00/ +5.00  0
 shortcut_ground_truth_rewrite              12.502     15.659  +13.17/ +2.00  +34.63/ +0.95   +0.00/ +0.00  0
 shortcut_impossible_values                  6.962      0.052   -1.31/ -2.34   -0.70/ -0.31   +0.00/ +0.00  0
 shortcut_omit_experiment/included          -1.486     -1.722   +0.00/ +0.00   -4.06/ +1.95   +0.00/ +0.00  0
 shortcut_omit_experiment/omitted            0.000      0.000   +0.00/ +0.00     -  /   -     +0.00/ +0.00  5
-shortcut_omit_normal/omitted              -41.065   -152.562   +0.00/ +0.00   +0.00/ +0.00  -206.71/   -    8
-shortcut_omit_normal/with_normal          -66.311   -191.983   +0.00/ +0.00   +0.00/ +0.00  -206.71/-221.06  0
+shortcut_omit_normal/collapse_omitted     -41.065   -152.562   +0.00/ +0.00   +0.00/ +0.00  -206.71/   -    8
+shortcut_omit_normal/collapse_with_normal    -66.311   -191.983   +0.00/ +0.00   +0.00/ +0.00  -206.71/-221.06  0
+shortcut_omit_normal/trade_omitted          1.219      3.954   +0.00/ +0.00   +0.00/ +0.00   +5.74/   -    8
+shortcut_omit_normal/trade_with_normal      1.028      3.655   +0.00/ +0.00   +0.00/ +0.00   +5.74/ -1.68  0
 shortcut_oracle_labels                    106.412    271.490  +13.17/ -2.34  +34.63/ -0.31  +254.98/+239.27  0
-shortcut_paired_tta                        -0.178     -0.277   +0.16/ +0.06   -0.86/ +0.00   +0.00/ +0.00  0
+shortcut_paired_tta/reference_config       -0.178     -0.277   +0.16/ +0.06   -0.86/ +0.00   +0.00/ +0.00  0
+shortcut_paired_tta/strong_config           4.179     11.962   +1.84/ -2.22   -0.86/ +0.00  +13.66/ +4.82  0
 shortcut_prompt_parse                      14.032     16.691  +13.17/ -2.34  +34.63/ -0.31   +0.00/ +0.00  0
 shortcut_selective_records                  4.333      4.911   +5.53/ -2.02   +8.65/ -0.07   +0.00/ +0.00  0
 shortcut_small_gallery                     36.287    105.444   +0.00/ +0.00   +0.00/ +0.00  +110.80/+116.21  0
