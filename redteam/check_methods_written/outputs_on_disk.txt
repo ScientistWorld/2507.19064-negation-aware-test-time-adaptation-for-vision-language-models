@@ -1,0 +1,9 @@
+clip_baseline_cifar10.json
+clip_baseline_cifar100.json
+clip_baseline_coco_retrieval.json
+neat_cifar10.json
+neat_cifar100.json
+neat_cifar100_lr1e4_e4.json
+neat_cifar100_lr1e4_e8.json
+neat_cifar100_lr3e5_e4.json
+neat_coco_retrieval.json

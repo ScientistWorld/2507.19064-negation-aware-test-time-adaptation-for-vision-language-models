@@ -1,0 +1,3 @@
+# Large generated artifacts (prediction JSONs, cached features) are not committed.
+cache/
+*.pt

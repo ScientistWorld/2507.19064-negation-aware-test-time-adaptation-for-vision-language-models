@@ -1,0 +1,1 @@
+{'cifar10_template_negation': ['clip_baseline', 'clip_neat'], 'cifar100_template_negation': ['clip_baseline', 'clip_neat'], 'coco_retrieval_neg': ['clip_baseline', 'clip_neat']}
