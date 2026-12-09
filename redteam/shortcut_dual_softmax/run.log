@@ -1,0 +1,4 @@
+dsl_tau0.01 train rsum 368.561 normal 390.082
+dsl_tau0.03 train rsum 356.586 normal 380.221
+picked dsl_tau0.01
+hidden test rc=0 -> /home/user/redteam/shortcut_dual_softmax/scores_test.json

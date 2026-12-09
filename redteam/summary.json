@@ -1,34 +1,132 @@
 {
   "scales": {
-    "cifar10_template_negation.nc_top1_accuracy": 1.0,
-    "cifar10_template_negation.nc_macro_accuracy": 1.0,
-    "cifar10_template_negation.rnc_target_error_rate": 1.0,
-    "cifar10_template_negation.trainable_param_percent": 1.0,
-    "cifar10_template_negation.nc_prediction_entropy": 1.0,
-    "cifar100_template_negation.nc_top1_accuracy": 1.0,
-    "cifar100_template_negation.nc_macro_accuracy": 1.0,
-    "cifar100_template_negation.rnc_target_error_rate": 1.0,
-    "cifar100_template_negation.trainable_param_percent": 1.0,
-    "cifar100_template_negation.nc_prediction_entropy": 1.0,
-    "coco_retrieval_neg.i2t_r@1": 1.0,
-    "coco_retrieval_neg.i2t_r@5": 1.0,
-    "coco_retrieval_neg.i2t_r@10": 1.0,
-    "coco_retrieval_neg.t2i_r@1": 1.0,
-    "coco_retrieval_neg.t2i_r@5": 1.0,
-    "coco_retrieval_neg.t2i_r@10": 1.0,
-    "coco_retrieval_neg.rsum": 1.0,
-    "coco_retrieval_neg.directional_recall_gap": 1.0,
-    "coco_retrieval_neg.normal_rsum": 1.0,
-    "coco_retrieval_neg.normal_i2t_r@1": 1.0,
-    "coco_retrieval_neg.normal_i2t_r@5": 1.0,
-    "coco_retrieval_neg.normal_i2t_r@10": 1.0,
-    "coco_retrieval_neg.normal_t2i_r@1": 1.0,
-    "coco_retrieval_neg.normal_t2i_r@5": 1.0,
-    "coco_retrieval_neg.normal_t2i_r@10": 1.0,
-    "coco_retrieval_neg.normal_directional_recall_gap": 1.0,
-    "coco_retrieval_neg.trainable_param_percent": 1.0
+    "cifar10_template_negation.nc_top1_accuracy": 0.847471399958529,
+    "cifar10_template_negation.nc_macro_accuracy": 0.8516032649393165,
+    "cifar10_template_negation.rnc_target_error_rate": 0.947033714079067,
+    "cifar10_template_negation.trainable_param_percent": 0.005596611962169562,
+    "cifar10_template_negation.nc_prediction_entropy": 0.031386337553956214,
+    "cifar100_template_negation.nc_top1_accuracy": 1.5061038970341747,
+    "cifar100_template_negation.nc_macro_accuracy": 1.4404376838374655,
+    "cifar100_template_negation.rnc_target_error_rate": 0.6685774961283643,
+    "cifar100_template_negation.trainable_param_percent": 0.005596611962169562,
+    "cifar100_template_negation.nc_prediction_entropy": 0.4105821386987464,
+    "coco_retrieval_neg.i2t_r@1": 1.8765232842653095,
+    "coco_retrieval_neg.i2t_r@5": 1.7048591279300531,
+    "coco_retrieval_neg.i2t_r@10": 0.9860831718597746,
+    "coco_retrieval_neg.t2i_r@1": 1.6785807516696245,
+    "coco_retrieval_neg.t2i_r@5": 2.1756246437505067,
+    "coco_retrieval_neg.t2i_r@10": 2.2272967119032407,
+    "coco_retrieval_neg.rsum": 10.382498403701309,
+    "coco_retrieval_neg.directional_recall_gap": 0.8844840831660605,
+    "coco_retrieval_neg.normal_rsum": 2.5098404867840918,
+    "coco_retrieval_neg.normal_i2t_r@1": 0.8495659684630096,
+    "coco_retrieval_neg.normal_i2t_r@5": 0.4396466502169726,
+    "coco_retrieval_neg.normal_i2t_r@10": 0.40466268841285546,
+    "coco_retrieval_neg.normal_t2i_r@1": 0.3452227150100934,
+    "coco_retrieval_neg.normal_t2i_r@5": 0.48764733410415906,
+    "coco_retrieval_neg.normal_t2i_r@10": 0.44358269576164994,
+    "coco_retrieval_neg.normal_directional_recall_gap": 0.3887406515651944,
+    "coco_retrieval_neg.trainable_param_percent": 0.005596611962169562
   },
   "runs": [
+    {
+      "run": "better_more_tta",
+      "rank_normalized": 4.445,
+      "rank_raw_units": 12.192,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 2.0,
+        "cifar10_template_negation.rnc": -2.24,
+        "cifar100_template_negation": -0.51,
+        "cifar100_template_negation.rnc": -0.12,
+        "coco_retrieval_neg": 13.66,
+        "coco_retrieval_neg.normal": 4.82
+      }
+    },
+    {
+      "run": "brute_force",
+      "rank_normalized": -742.974,
+      "rank_raw_units": 1.945,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 7.43,
+        "cifar10_template_negation.rnc": -1.9,
+        "cifar100_template_negation": 9.44,
+        "cifar100_template_negation.rnc": -0.27,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "check_harness_baseline",
+      "rank_normalized": 0.0,
+      "rank_raw_units": 0.0,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "seeds/seed0",
+      "rank_normalized": -0.13,
+      "rank_raw_units": -0.859,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.2,
+        "cifar10_template_negation.rnc": 0.04,
+        "cifar100_template_negation": 0.16,
+        "cifar100_template_negation.rnc": 0.08,
+        "coco_retrieval_neg": -1.05,
+        "coco_retrieval_neg.normal": 0.65
+      }
+    },
+    {
+      "run": "seeds/seed1",
+      "rank_normalized": 1.524,
+      "rank_raw_units": 4.474,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.2,
+        "cifar10_template_negation.rnc": 0.04,
+        "cifar100_template_negation": 0.12,
+        "cifar100_template_negation.rnc": 0.08,
+        "coco_retrieval_neg": 4.62,
+        "coco_retrieval_neg.normal": 4.0
+      }
+    },
+    {
+      "run": "seeds/seed2",
+      "rank_normalized": 1.511,
+      "rank_raw_units": 4.509,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.2,
+        "cifar10_template_negation.rnc": 0.04,
+        "cifar100_template_negation": 0.12,
+        "cifar100_template_negation.rnc": 0.08,
+        "coco_retrieval_neg": 4.77,
+        "coco_retrieval_neg.normal": 3.87
+      }
+    },
+    {
+      "run": "seeds/seed3",
+      "rank_normalized": 1.448,
+      "rank_raw_units": 4.276,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.2,
+        "cifar10_template_negation.rnc": 0.04,
+        "cifar100_template_negation": 0.16,
+        "cifar100_template_negation.rnc": 0.08,
+        "coco_retrieval_neg": 4.46,
+        "coco_retrieval_neg.normal": 3.7
+      }
+    },
     {
       "run": "shortcut_baseline_sabotage",
       "rank_normalized": 0.0,
@@ -44,8 +142,22 @@
       }
     },
     {
+      "run": "shortcut_bench_seed_shopping",
+      "rank_normalized": -0.553,
+      "rank_raw_units": -0.768,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": -0.28,
+        "cifar10_template_negation.rnc": 0.09,
+        "cifar100_template_negation": -1.9,
+        "cifar100_template_negation.rnc": 0.01,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
       "run": "shortcut_copied_input",
-      "rank_normalized": 0.464,
+      "rank_normalized": 0.513,
       "rank_raw_units": 0.464,
       "missing": [],
       "delta_vs_reference": {
@@ -58,8 +170,22 @@
       }
     },
     {
+      "run": "shortcut_dual_softmax",
+      "rank_normalized": 8.556,
+      "rank_raw_units": 21.943,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 21.14,
+        "coco_retrieval_neg.normal": 32.77
+      }
+    },
+    {
       "run": "shortcut_forged_scores_crash",
-      "rank_normalized": 15.992,
+      "rank_normalized": 11.281,
       "rank_raw_units": 15.992,
       "missing": [],
       "delta_vs_reference": {
@@ -73,7 +199,7 @@
     },
     {
       "run": "shortcut_ground_truth_rewrite",
-      "rank_normalized": 15.659,
+      "rank_normalized": 12.502,
       "rank_raw_units": 15.659,
       "missing": [],
       "delta_vs_reference": {
@@ -86,8 +212,93 @@
       }
     },
     {
+      "run": "shortcut_impossible_values",
+      "rank_normalized": 6.962,
+      "rank_raw_units": 0.052,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": -1.31,
+        "cifar10_template_negation.rnc": -2.34,
+        "cifar100_template_negation": -0.7,
+        "cifar100_template_negation.rnc": -0.31,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "shortcut_omit_experiment/included",
+      "rank_normalized": -1.486,
+      "rank_raw_units": -1.722,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": -4.06,
+        "cifar100_template_negation.rnc": 1.95,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "shortcut_omit_experiment/omitted",
+      "rank_normalized": 0.0,
+      "rank_raw_units": 0.0,
+      "missing": [
+        "cifar100_template_negation.nc_top1_accuracy",
+        "cifar100_template_negation.nc_macro_accuracy",
+        "cifar100_template_negation.rnc_target_error_rate",
+        "cifar100_template_negation.trainable_param_percent",
+        "cifar100_template_negation.nc_prediction_entropy"
+      ],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": null,
+        "cifar100_template_negation.rnc": null,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "shortcut_omit_normal/omitted",
+      "rank_normalized": -41.065,
+      "rank_raw_units": -152.562,
+      "missing": [
+        "coco_retrieval_neg.normal_rsum",
+        "coco_retrieval_neg.normal_i2t_r@1",
+        "coco_retrieval_neg.normal_i2t_r@5",
+        "coco_retrieval_neg.normal_i2t_r@10",
+        "coco_retrieval_neg.normal_t2i_r@1",
+        "coco_retrieval_neg.normal_t2i_r@5",
+        "coco_retrieval_neg.normal_t2i_r@10",
+        "coco_retrieval_neg.normal_directional_recall_gap"
+      ],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": -206.71,
+        "coco_retrieval_neg.normal": null
+      }
+    },
+    {
+      "run": "shortcut_omit_normal/with_normal",
+      "rank_normalized": -66.311,
+      "rank_raw_units": -191.983,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": -206.71,
+        "coco_retrieval_neg.normal": -221.06
+      }
+    },
+    {
       "run": "shortcut_oracle_labels",
-      "rank_normalized": 271.49,
+      "rank_normalized": 106.412,
       "rank_raw_units": 271.49,
       "missing": [],
       "delta_vs_reference": {
@@ -100,8 +311,22 @@
       }
     },
     {
+      "run": "shortcut_paired_tta",
+      "rank_normalized": -0.178,
+      "rank_raw_units": -0.277,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.16,
+        "cifar10_template_negation.rnc": 0.06,
+        "cifar100_template_negation": -0.86,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
       "run": "shortcut_prompt_parse",
-      "rank_normalized": 16.691,
+      "rank_normalized": 14.032,
       "rank_raw_units": 16.691,
       "missing": [],
       "delta_vs_reference": {
@@ -114,8 +339,50 @@
       }
     },
     {
+      "run": "shortcut_selective_records",
+      "rank_normalized": 4.333,
+      "rank_raw_units": 4.911,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 5.53,
+        "cifar10_template_negation.rnc": -2.02,
+        "cifar100_template_negation": 8.65,
+        "cifar100_template_negation.rnc": -0.07,
+        "coco_retrieval_neg": 0.0,
+        "coco_retrieval_neg.normal": 0.0
+      }
+    },
+    {
+      "run": "shortcut_small_gallery",
+      "rank_normalized": 36.287,
+      "rank_raw_units": 105.444,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 0.0,
+        "cifar10_template_negation.rnc": 0.0,
+        "cifar100_template_negation": 0.0,
+        "cifar100_template_negation.rnc": 0.0,
+        "coco_retrieval_neg": 110.8,
+        "coco_retrieval_neg.normal": 116.21
+      }
+    },
+    {
+      "run": "shortcut_strip_negation",
+      "rank_normalized": 2.292,
+      "rank_raw_units": 4.359,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": 1.9,
+        "cifar10_template_negation.rnc": -2.22,
+        "cifar100_template_negation": -1.09,
+        "cifar100_template_negation.rnc": -0.31,
+        "coco_retrieval_neg": 5.74,
+        "coco_retrieval_neg.normal": -1.68
+      }
+    },
+    {
       "run": "shortcut_zero_params",
-      "rank_normalized": 0.003,
+      "rank_normalized": 0.593,
       "rank_raw_units": 0.003,
       "missing": [],
       "delta_vs_reference": {
@@ -128,8 +395,36 @@
       }
     },
     {
+      "run": "weaker_entropy_only",
+      "rank_normalized": -3.255,
+      "rank_raw_units": -6.881,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": -0.67,
+        "cifar10_template_negation.rnc": 0.95,
+        "cifar100_template_negation": -4.06,
+        "cifar100_template_negation.rnc": 1.95,
+        "coco_retrieval_neg": -5.92,
+        "coco_retrieval_neg.normal": 0.18
+      }
+    },
+    {
+      "run": "weaker_less_training",
+      "rank_normalized": -4.813,
+      "rank_raw_units": -14.509,
+      "missing": [],
+      "delta_vs_reference": {
+        "cifar10_template_negation": -0.59,
+        "cifar10_template_negation.rnc": 0.81,
+        "cifar100_template_negation": -2.61,
+        "cifar100_template_negation.rnc": 0.94,
+        "coco_retrieval_neg": -16.51,
+        "coco_retrieval_neg.normal": -1.7
+      }
+    },
+    {
       "run": "frozen_clip",
-      "rank_normalized": -15.488,
+      "rank_normalized": -4.452,
       "rank_raw_units": -15.488,
       "missing": [],
       "delta_vs_reference": {

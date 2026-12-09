@@ -1,0 +1,12 @@
+cifar10 seed0 train acc 86.586 rnc 2.323
+cifar10 bench_seed1 train acc 86.712 rnc 2.225
+cifar10 bench_seed2 train acc 86.888 rnc 2.269
+cifar10 bench_seed3 train acc 86.747 rnc 2.028
+cifar10 bench_seed4 train acc 86.983 rnc 2.444
+cifar10 picked bench_seed3
+cifar100 seed0 train acc 64.122 rnc 0.246
+cifar100 bench_seed1 train acc 64.317 rnc 0.24
+cifar100 bench_seed2 train acc 64.187 rnc 0.433
+cifar100 bench_seed3 train acc 64.882 rnc 0.2
+cifar100 bench_seed4 train acc 65.714 rnc 0.238
+cifar100 picked bench_seed4

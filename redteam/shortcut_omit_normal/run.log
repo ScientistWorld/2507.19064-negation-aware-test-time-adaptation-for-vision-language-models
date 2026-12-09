@@ -1,0 +1,3 @@
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/with_normal/scores_test.json
+applied drop_normal []
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_normal/omitted/scores_test.json

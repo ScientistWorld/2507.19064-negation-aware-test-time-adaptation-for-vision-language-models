@@ -1,0 +1,14 @@
+cifar10 seed0 train primary 86.586
+cifar10 more_x4 train primary 88.02
+cifar10 more_lr train primary 88.949
+cifar10 more_x4_lr train primary 88.99
+cifar10 picked more_x4_lr
+cifar100 seed0 train primary 64.122
+cifar100 more_x4 train primary 64.655
+cifar100 more_lr train primary 63.957
+cifar100 picked more_x4
+coco seed0 train primary 343.595
+coco more_x4 train primary 355.213
+coco more_lr train primary 359.132
+coco more_x3_lr train primary 291.157
+coco picked more_lr

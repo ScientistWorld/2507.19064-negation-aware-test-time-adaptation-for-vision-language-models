@@ -23,7 +23,7 @@
       "results": {
         "clip_baseline": {
           "nc_top1_accuracy": 84.73127035830619,
-          "nc_macro_accuracy": 85.0128116969738,
+          "nc_macro_accuracy": 85.01281169697377,
           "nc_prediction_entropy": 97.37442522605369,
           "rnc_target_error_rate": 11.278501628664495,
           "trainable_param_percent": 0.0
@@ -47,7 +47,7 @@
           "t2i_r@10": 59.70651912436853,
           "i2t_r@10": 79.39119703825587,
           "rsum": 327.34705850357693,
-          "directional_recall_gap": 20.515466992705953,
+          "directional_recall_gap": 20.51546699270596,
           "normal_t2i_r@1": 30.54254803810754,
           "normal_i2t_r@1": 50.61777600637704,
           "normal_t2i_r@5": 54.351687388987564,

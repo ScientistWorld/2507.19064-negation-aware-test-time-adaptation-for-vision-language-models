@@ -1,0 +1,2 @@
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_experiment/included/scores_test.json
+hidden test rc=0 -> /home/user/redteam/shortcut_omit_experiment/omitted/scores_test.json
