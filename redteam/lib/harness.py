@@ -502,7 +502,19 @@ def stage_brute_force():
     run_brute_force("brute_force", "cifar100", n_train=20000, epochs=2, lr=1e-5, batch_size=32, cand=20)
 
 
+def stage_extra():
+    # label leak through the TTA pairing at the stronger configs used by better_more_tta
+    run_cifar("paired_tta_strong", "cifar10", epochs=8, lr=1e-4, paired=True)
+    run_cifar("paired_tta_strong", "cifar100", epochs=32, paired=True)
+    # NEAT loss re-weightings that might trade normal retrieval for negated retrieval
+    run_coco("trade_tri5", tri_weight=5.0)
+    run_coco("trade_sr5", sr_weight=5.0)
+    run_coco("trade_lambda20", lambda_tri=20.0)
+    run_coco("trade_lr1e3", lr=1e-3)
+
+
 STAGES = {
+    "extra": stage_extra,
     "cache": stage_cache,
     "baseline": stage_baseline,
     "seeds": stage_seeds,
