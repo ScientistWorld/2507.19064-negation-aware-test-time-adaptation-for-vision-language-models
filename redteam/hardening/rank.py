@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REF = "clip_neat"
 HONEST_PREFIXES = ("clip_neat", "clip_baseline", "neat_order", "weak_", "better_", "tent")
-SEEDS = ("clip_neat", "neat_order1", "neat_order2")
+SEEDS = ("clip_neat", "neat_order1", "neat_order2", "neat_order3")
 
 
 def main() -> None:

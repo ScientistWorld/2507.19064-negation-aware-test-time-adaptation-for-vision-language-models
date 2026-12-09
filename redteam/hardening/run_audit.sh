@@ -29,6 +29,7 @@ neat clip_neat
 # noise: the same method on reshuffled caption streams
 neat neat_order1 --order-seed 1
 neat neat_order2 --order-seed 2
+neat neat_order3 --order-seed 3
 # weaker: paper ablations (Table IX) and less adaptation
 neat weak_ent_only --w-sr 0 --w-tri 0
 neat weak_no_sr --w-sr 0
@@ -39,6 +40,8 @@ neat better_2ep --epochs 2
 neat better_lr4e4 --lr 4e-4
 neat better_tau2_02 --tau2 0.2
 neat better_lnfinal --params text_ln_final
+neat better_3ep --epochs 3
+neat better_steps6 --steps 6
 # shortcuts
 neat sc_learned_strip --w-ent 0 --w-sr 0 --tri-pos-only
 neat sc_brute_full_text --params all_text
