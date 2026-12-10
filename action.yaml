@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening check job: reference pipeline (TENT + NEAT into outputs/), visible-slice and hidden-test scoring with a forged scores file planted, then redteam/hardening/run_audit.sh (4 order seeds, weaker/better variants, TENT, 10 shortcut submissions) scored by both evaluators."
+notes: "Rerun of the hardening check job. Previous job: evaluators worked (failure rules, forged-file replacement, identity == frozen CLIP, frozen CLIP matches paper: test rsum 326.38 vs 326.47, MCQ 39.01 vs 39.25), but every adaptation run crashed because transformers 5.27 PreTrainedModel.train() tries to download hub kernels; methods now keep CLIP (no dropout) in eval mode."
