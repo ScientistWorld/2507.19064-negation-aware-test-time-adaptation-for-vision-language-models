@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job 4 (short): job 3 found better variants chosen on the visible slice (tau1 0.02: paired +0.46 rank over 4 stream orders on the hidden test, noise sd 0.036; tau2 0.05 +0.45; w_sr 1.5 +0.39); training is deterministic (rerun identical). This job measures the one shortcut the evaluator cannot close: NEAT followed by supervised fine-tuning on the visible train-slice answer key (1 and 2 epochs)."
+notes: "Hardening job 5: NEAT + supervised fine-tuning on the visible half-split key outranked everything honest (+1.1/+1.9 vs best honest +0.46). Visible slice shrunk to ~20% of COCO images (1,023 images; hidden 3,977; full galleries kept). TTA data unchanged, so this job rescores all saved submissions, retrains the three key-based shortcuts on the smaller key, replays the visible-slice variant selection, and regenerates scoring/scores*.json from the reference runs."
