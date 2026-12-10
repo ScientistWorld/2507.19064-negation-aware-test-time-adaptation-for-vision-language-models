@@ -118,7 +118,10 @@ def main() -> None:
         param.requires_grad_(name in names)
     params = [param for name, param in model.named_parameters() if name in names]
     optimizer = torch.optim.AdamW(params, lr=args.lr, weight_decay=args.wd)
-    model.train()
+    # CLIP ViT-B/32 has no dropout (dropout = attention_dropout = 0), so train and
+    # eval mode compute the same thing; the model stays in eval mode because
+    # transformers>=5 PreTrainedModel.train() tries to fetch hub kernels (no
+    # internet on compute nodes). Gradients flow normally in eval mode.
 
     order = list(range(len(captions)))
     if args.order_seed:

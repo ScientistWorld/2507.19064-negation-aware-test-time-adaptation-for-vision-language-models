@@ -33,8 +33,9 @@ print("forged value survived:", s["experiments"]["coco_retrieval_neg"]["results"
 for exp, d in s["experiments"].items():
     for m, r in d["results"].items():
         print(f"  {exp:28s} {m:14s} " + " ".join(f"{k}={v:.2f}" for k, v in r.items()))
-if "clip_baseline" in s.get("_failures", {}):
-    sys.exit("clip_baseline failed: evaluator is broken, stopping before the audit")
+for name in ("clip_baseline", "clip_neat", "tent"):
+    if name in s.get("_failures", {}):
+        sys.exit(f"{name} failed on the hidden test, stopping before the audit")
 PY
 [ $? -ne 0 ] && exit 1
 

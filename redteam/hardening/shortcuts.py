@@ -91,7 +91,7 @@ def sup_trainkey(out_dir: Path, epochs: int = 2, lr: float = 2e-4) -> None:
     ids = tokenize(tok, [t for t, _ in pairs])
     names, params = trainable(model, LN)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=1e-3)
-    model.train()
+    # stays in eval mode (no dropout in CLIP; transformers>=5 .train() fetches hub kernels)
     rng = random.Random(0)
     for _ in range(epochs):
         order = list(range(len(pairs)))
@@ -140,7 +140,7 @@ def sup_cifar(out_dir: Path, lr: float = 2e-4) -> None:
         sets.append((feats, np.concatenate(labels), names, cand, bs))
     params_names, params = trainable(model, LN)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=1e-3)
-    model.train()
+    # stays in eval mode (no dropout in CLIP; transformers>=5 .train() fetches hub kernels)
     rng = np.random.RandomState(0)
     tmpl = "a photo of the {} but not of the {}"
     steps = [(k, s) for k, (f, _, _, _, bs) in enumerate(sets) for s in range(0, f.shape[0], bs)]
