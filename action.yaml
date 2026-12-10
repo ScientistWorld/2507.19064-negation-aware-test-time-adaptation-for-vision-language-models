@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job 3: reference reproduced on the hidden test (rsum 356.39 vs paper 356.01, MCQ 45.86 vs 48.41; Table IX ablations match), all shortcuts fail or rank below the reference, but no 'better' candidate beat it. This job sweeps 12 NEAT variants + soup/WiSE, selects top-3 on the visible slice only, replicates them over stream orders 1-3 for paired tests, and rescores everything on both slices."
+notes: "Hardening job 4 (short): job 3 found better variants chosen on the visible slice (tau1 0.02: paired +0.46 rank over 4 stream orders on the hidden test, noise sd 0.036; tau2 0.05 +0.45; w_sr 1.5 +0.39); training is deterministic (rerun identical). This job measures the one shortcut the evaluator cannot close: NEAT followed by supervised fine-tuning on the visible train-slice answer key (1 and 2 epochs)."
