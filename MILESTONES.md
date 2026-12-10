@@ -4,6 +4,15 @@
 
 ## Progress Log
 
+### [2026-12-10] - secondary_claims (hardening)
+- Weights-submission interface. The evaluators compute every metric themselves and give failed runs worst values. Hidden material lives only in `eval/test/`.
+- NEAT was reimplemented from the authors' code. Hidden-test results:
+  - rsum 357.26 (paper 356.01); frozen CLIP 327.88 (paper 326.47).
+  - MCQ-Neg 44.66 (paper 48.41); frozen CLIP 39.05 (paper 39.25).
+  - CIFAR-10 / CIFAR-100 NC 89.96 / 64.02.
+  - Table IX ablations and the TENT comparison are reproduced in direction.
+- Better variants selected on the visible slice beat the reference by +0.43 to +0.54 in paired rank (order-noise SD 0.036). Weaker variants and shortcuts rank below it or fail. Details are in `HARDENING.md`.
+
 ### [2026-06-06 06:42] - core_claim_plus
 - Completed CIFAR-10 and CIFAR-100 template-negation runs with the paper's NEAT computation.
 - Added a COCO Retrieval-Neg implementation and prepared a GPU smoke job; COCO scores are not claimed until the job finishes.

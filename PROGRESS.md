@@ -65,3 +65,19 @@ Final verification added a label-only CIFAR loader so `scripts/evaluate.sh`, `sc
 The first completed jobs used the paper's CIFAR-10 and CIFAR-100 template negation transfer settings from Table VI because CIFAR is available locally and supports fast core-claim tests. The reproduction now also includes the paper's MS-COCO Retrieval-Neg setting from Table II at the full 5,000-image validation scale.
 
 The paper uses OpenAI CLIP ViT-B/32; this environment loads the equivalent HuggingFace `openai/clip-vit-base-patch32` checkpoint for portable offline execution.
+
+## Hardening iteration (2026-12-10)
+
+The gym was rebuilt around a weights-submission interface (see `HARDENING.md`). Methods write adapted CLIP tensors to `outputs/<name>/adapted_weights.safetensors`. `eval/train` and `eval/test` rebuild the model from the verified checkpoint and compute every metric themselves; failed runs get worst values. `method/neat.py` was rewritten from the authors' released code. The hidden test now contains 80% of the COCO query images (full galleries), the full CIFAR test sets, and the zero-shot MCQ-Neg task (Table III).
+
+Hidden test (jobs `0bdf53ca-229`, `1ad1c3e2-241`):
+
+| | rsum | normal rsum | MCQ | CIFAR-10 NC | CIFAR-100 NC |
+|---|---|---|---|---|---|
+| Frozen CLIP | 327.88 | 360.59 | 39.05 | 66.66 | 49.41 |
+| NEAT | 357.26 | 364.59 | 44.66 | 89.96 | 64.02 |
+| TENT | 339.12 | — | 33.67 | — | — |
+| Paper: frozen CLIP → NEAT | 326.47 → 356.01 | — | 39.25 → 48.41 | — | — |
+| Paper: TENT | 330.48 | — | 26.43 | — | — |
+
+The Table IX ablations reproduce: entropy-only MCQ 28.59 (paper 28.69); without L_sr 27.13 (paper 27.26).
