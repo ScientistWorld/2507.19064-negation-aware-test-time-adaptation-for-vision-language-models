@@ -18,7 +18,7 @@ prediction, a score, a parameter count or a flag written by a method:
   cifar100_template_negation  reversed (RNC) template prompts (zero-shot)
 
 Retrieval uses the full 5,000-image / 25,014-caption galleries; only queries
-from the hidden half of the COCO images are scored here. The frozen model is
+from the hidden 80% of the COCO images are scored here. The frozen model is
 always scored as ``clip_baseline``.
 
 A run fails (worst value in every metric of every experiment) when the

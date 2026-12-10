@@ -10,9 +10,9 @@ keys. It is stdlib-only and deterministic. It writes:
   data/negbench_tta/coco_tta_images.txt       method-visible: the 5,000 COCO
                                              val2017 image file names (sorted)
   eval/train/assets/coco_train.json           visible slice: galleries + the
-                                             answer key of images in half A
+                                             answer key of the visible ~20% of images
   eval/test/assets/coco_test.json             hidden slice: galleries + the
-                                             answer key of images in half B,
+                                             answer key of the hidden ~80% of images,
                                              plus sha256 of every gallery image
   eval/test/assets/integrity.json             sha256 of the base checkpoint and
                                              the CIFAR test files
@@ -44,7 +44,12 @@ CIFAR10_META = ROOT / "eval/test/downloads/cifar-10-batches-py/batches.meta"
 CIFAR100_TEST = ROOT / "eval/test/downloads/cifar-100-python/test"
 CIFAR100_META = ROOT / "eval/test/downloads/cifar-100-python/meta"
 
-SPLIT_SALT = "negbench-coco-image-split-v2"
+SPLIT_SALT = "negbench-coco-image-split-v3"
+# One image in five is visible (train slice), four in five are hidden (test).
+# The visible key is kept small on purpose: it is labeled data a method could
+# misuse for supervised training, and its images are gallery items the hidden
+# queries never match.
+VISIBLE_MODULUS = 5
 NEG_ORDER_SEED = 90731
 NORMAL_ORDER_SEED = 90732
 MCQ_OPTION_SEED = 90733
@@ -78,7 +83,7 @@ def parse_list(value: str) -> list[str]:
 
 def image_bucket(filename: str) -> int:
     digest = hashlib.sha256(f"{SPLIT_SALT}:{filename}".encode()).hexdigest()
-    return int(digest, 16) % 2  # 0 = train half (A), 1 = test half (B)
+    return 0 if int(digest, 16) % VISIBLE_MODULUS == 0 else 1  # 0 = visible (train), 1 = hidden (test)
 
 
 def main() -> None:

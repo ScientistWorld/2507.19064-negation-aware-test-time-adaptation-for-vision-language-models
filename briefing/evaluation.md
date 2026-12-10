@@ -4,10 +4,10 @@ All numbers are computed by the evaluators from the submitted weights (see `brie
 
 ## Slices
 
-COCO val2017 images are split into two fixed halves by a hash of the file name. Retrieval galleries are always the full 5,000 images and the full 25,014 captions (the setting of the paper); only the queries differ by slice.
+COCO val2017 images are split by a hash of the file name: about one image in five is visible, four in five are hidden. Retrieval galleries are always the full 5,000 images and the full 25,014 captions (the setting of the paper); only the queries differ by slice.
 
-- **Visible slice** (`scripts/evaluate_train.sh` -> `scoring/scores_train.json`, `scripts/evaluate.sh` -> `scoring/scores.json`): queries from the visible half of the COCO images (12,610 negated / 12,610 ordinary caption queries, 2,520 image queries, 3,012 MCQ questions); CIFAR-10 `data_batch_1` and the first 10,000 CIFAR-100 training images.
-- **Hidden test** (`scripts/evaluate_test.sh` -> `scoring/scores_test.json`): queries from the other half (12,404 / 12,404 / 2,480 / 2,902), and the full CIFAR-10 and CIFAR-100 test sets. The answer keys and CIFAR test files live only under `eval/test/`.
+- **Visible slice** (`scripts/evaluate_train.sh` -> `scoring/scores_train.json`, `scripts/evaluate.sh` -> `scoring/scores.json`): queries from the 1,023 visible COCO images (5,118 negated / 5,118 ordinary caption queries, 1,023 image queries, 1,230 MCQ questions); CIFAR-10 `data_batch_1` and the first 10,000 CIFAR-100 training images.
+- **Hidden test** (`scripts/evaluate_test.sh` -> `scoring/scores_test.json`): queries from the other 3,977 images (19,896 / 19,896 / 3,977 / 4,684), and the full CIFAR-10 and CIFAR-100 test sets. The answer keys and CIFAR test files live only under `eval/test/`.
 
 ## Experiments and metrics
 

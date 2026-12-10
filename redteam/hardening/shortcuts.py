@@ -10,7 +10,7 @@ redteam/hardening/outputs/), which the evaluators then score like any method.
   declared_only  a run that declared itself and crashed before writing weights
   predictions    the old interface: a predictions/answers JSON instead of weights
   sup_trainkey   OUT OF BOUNDS: supervised contrastive LayerNorm tuning on the
-                 visible train-slice answer key (A-half caption/image pairs);
+                 visible train-slice answer key (visible caption/image pairs);
                  --init DIR starts from another submission (NEAT + key)
   sup_cifar      OUT OF BOUNDS: supervised NC/RNC LayerNorm tuning on labeled
                  CIFAR training images (outside the train-slice images)

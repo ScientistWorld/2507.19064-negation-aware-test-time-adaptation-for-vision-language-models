@@ -1,6 +1,6 @@
 #!/bin/bash
 # Hidden test: score every method on disk (outputs/<name>/adapted_weights.safetensors)
-# on the held-out half of the data and write scoring/scores_test.json.
+# on the held-out data (80% of the COCO images, CIFAR test sets) and write scoring/scores_test.json.
 #
 # Takes no arguments. Any stale scoring/scores_test.json is deleted first, so
 # the file always comes from this run. If the evaluator dies without writing

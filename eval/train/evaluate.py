@@ -1,7 +1,7 @@
 """Visible train-slice scoring for negation-aware adaptation of CLIP ViT-B/32.
 
 Scores every method on disk with the same interface, tasks and failure rules as
-the hidden test, on the visible half of the data: queries from the visible half
+the hidden test, on the visible part of the data: queries from the visible ~20%
 of the COCO images (over the same full galleries) and 10,000 CIFAR *training*
 images per dataset (the hidden test uses the CIFAR test sets).
 
@@ -23,7 +23,7 @@ prediction, a score, a parameter count or a flag written by a method:
   cifar100_template_negation  and reversed (RNC) template prompts (zero-shot)
 
 Retrieval uses the full 5,000-image / 25,014-caption galleries; only queries
-from the visible half of the COCO images are scored here. The frozen model is
+from the visible ~20% of the COCO images are scored here. The frozen model is
 always scored as ``clip_baseline``.
 
 A run fails (worst value in every metric of every experiment) when the
