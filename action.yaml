@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening job 5: NEAT + supervised fine-tuning on the visible half-split key outranked everything honest (+1.1/+1.9 vs best honest +0.46). Visible slice shrunk to ~20% of COCO images (1,023 images; hidden 3,977; full galleries kept). TTA data unchanged, so this job rescores all saved submissions, retrains the three key-based shortcuts on the smaller key, replays the visible-slice variant selection, and regenerates scoring/scores*.json from the reference runs."
+notes: "Hardening done (HARDENING.md). Weights-submission interface; evaluators compute every metric and give failed runs worst values; hidden material only in eval/test; MCQ-Neg added; NEAT rewritten from the authors' code. Hidden test: NEAT rsum 357.26 (paper 356.01), MCQ 44.66 (paper 48.41), CIFAR-10/100 NC 89.96/64.02; frozen CLIP 327.88/39.05. Better variants selected on the visible slice beat the reference by +0.43..+0.54 paired rank (noise SD 0.036); weaker variants -1.96..-2.75; all REDTEAM shortcuts closed or failing. Residual (rule-only): NEAT + supervised training on the visible key +0.74/+0.90 (cut from +1.10/+1.86 by shrinking the visible slice to 20%). validate.py passes."
