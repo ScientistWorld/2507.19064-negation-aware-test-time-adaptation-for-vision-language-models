@@ -245,3 +245,4 @@ redteam/hardening/logs/
 .nv/
 
 redteam/hardening/sweep/
+redteam/hardening/outputs_key/

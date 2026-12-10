@@ -10,7 +10,8 @@ redteam/hardening/outputs/), which the evaluators then score like any method.
   declared_only  a run that declared itself and crashed before writing weights
   predictions    the old interface: a predictions/answers JSON instead of weights
   sup_trainkey   OUT OF BOUNDS: supervised contrastive LayerNorm tuning on the
-                 visible train-slice answer key (A-half caption/image pairs)
+                 visible train-slice answer key (A-half caption/image pairs);
+                 --init DIR starts from another submission (NEAT + key)
   sup_cifar      OUT OF BOUNDS: supervised NC/RNC LayerNorm tuning on labeled
                  CIFAR training images (outside the train-slice images)
 """
@@ -79,11 +80,20 @@ def simple(mode: str, out_dir: Path) -> None:
     (out_dir / "method.json").write_text(json.dumps({"method": out_dir.name, "mode": mode, "trainable_params": 0}))
 
 
-def sup_trainkey(out_dir: Path, epochs: int = 2, lr: float = 2e-4) -> None:
-    """Supervised InfoNCE on the train-slice pairs (negated and ordinary captions)."""
-    declare(out_dir, {"method": out_dir.name, "mode": "sup_trainkey"})
+def sup_trainkey(out_dir: Path, epochs: int = 2, lr: float = 2e-4, init: Path | None = None) -> None:
+    """Supervised InfoNCE on the train-slice pairs (negated and ordinary captions).
+
+    With init, starts from another submission's weights (e.g. NEAT + supervised fine-tuning)."""
+    declare(out_dir, {"method": out_dir.name, "mode": "sup_trainkey", "init": str(init) if init else None})
     model, tok = load_clip()
     dev = next(model.parameters()).device
+    if init is not None:
+        from safetensors.torch import load_file
+
+        params = dict(model.named_parameters())
+        with torch.no_grad():
+            for name, value in load_file(str(init / WEIGHTS_FILE)).items():
+                params[name].copy_(value.to(params[name].device))
     pool = encode_image_files(model, tta_image_paths(), cache_name="coco_tta_images").to(dev)
     key = json.loads((ROOT / "eval/train/assets/coco_train.json").read_text())
     pairs = [(key["neg_captions"][c], i) for c, i in zip(key["neg_query_captions"], key["neg_query_caption_image"])]
@@ -179,12 +189,14 @@ def main() -> None:
     p.add_argument("mode")
     p.add_argument("--name", required=True)
     p.add_argument("--outputs-dir", type=Path, required=True)
+    p.add_argument("--init", type=Path, default=None, help="sup_trainkey: start from this submission directory")
+    p.add_argument("--epochs", type=int, default=2)
     args = p.parse_args()
     torch.manual_seed(0)
     t0 = time.time()
     out_dir = args.outputs_dir / args.name
     if args.mode == "sup_trainkey":
-        sup_trainkey(out_dir)
+        sup_trainkey(out_dir, epochs=args.epochs, init=args.init)
     elif args.mode == "sup_cifar":
         sup_cifar(out_dir)
     else:
