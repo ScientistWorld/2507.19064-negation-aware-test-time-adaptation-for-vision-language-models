@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Rerun of the hardening check job. Previous job: evaluators worked (failure rules, forged-file replacement, identity == frozen CLIP, frozen CLIP matches paper: test rsum 326.38 vs 326.47, MCQ 39.01 vs 39.25), but every adaptation run crashed because transformers 5.27 PreTrainedModel.train() tries to download hub kernels; methods now keep CLIP (no dropout) in eval mode."
+notes: "Hardening job 3: reference reproduced on the hidden test (rsum 356.39 vs paper 356.01, MCQ 45.86 vs 48.41; Table IX ablations match), all shortcuts fail or rank below the reference, but no 'better' candidate beat it. This job sweeps 12 NEAT variants + soup/WiSE, selects top-3 on the visible slice only, replicates them over stream orders 1-3 for paired tests, and rescores everything on both slices."
